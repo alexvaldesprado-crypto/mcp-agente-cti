@@ -70,7 +70,9 @@ class CacheDisco:
         guardado_en = self._reloj()
         ruta = self._ruta(espacio, clave)
         try:
-            ruta.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            # `mkdir(parents=True)` aplica `mode` solo a la última carpeta: la raíz va aparte.
+            self.directorio.mkdir(mode=0o700, parents=True, exist_ok=True)
+            ruta.parent.mkdir(mode=0o700, exist_ok=True)
             descriptor, temporal = tempfile.mkstemp(dir=ruta.parent, suffix=".tmp")
             try:
                 with os.fdopen(descriptor, "w", encoding="utf-8") as archivo:

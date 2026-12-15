@@ -1,5 +1,6 @@
 """Tests de cache.py: TTL, archivos, permisos y robustez."""
 
+import os
 import stat
 from pathlib import Path
 
@@ -53,6 +54,16 @@ def test_permisos_restringidos(tmp_path: Path) -> None:
     cache.guardar("kev", "catalogo", {})
     (archivo,) = (tmp_path / "cache" / "kev").iterdir()
     assert stat.S_IMODE(archivo.stat().st_mode) == 0o600
+    assert stat.S_IMODE((tmp_path / "cache" / "kev").stat().st_mode) == 0o700
+
+
+def test_permisos_de_la_carpeta_raiz(tmp_path: Path) -> None:
+    anterior = os.umask(0o002)  # umask permisiva: el modo no debe depender de ella
+    try:
+        CacheDisco(tmp_path / "cache").guardar("kev", "catalogo", {})
+    finally:
+        os.umask(anterior)
+    assert stat.S_IMODE((tmp_path / "cache").stat().st_mode) == 0o700
     assert stat.S_IMODE((tmp_path / "cache" / "kev").stat().st_mode) == 0o700
 
 
