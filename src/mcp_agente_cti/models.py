@@ -1,4 +1,4 @@
-"""Modelos pydantic de las respuestas de las tools (y, en la fase 5, de `InformeDiamante`).
+"""Modelos pydantic de las respuestas de las tools y del informe `InformeDiamante` (spec §7).
 
 Todo texto que viene de una fuente externa usa el tipo `TextoExterno`, que lo trunca a
 `MAX_TEXTO_EXTERNO` caracteres al construir el modelo: el límite no depende de que cada
@@ -7,10 +7,19 @@ parser lo recuerde (CLAUDE.md, regla 6).
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, field_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 MAX_TEXTO_EXTERNO = 2000
 _MARCA_TRUNCADO = " […]"
@@ -260,3 +269,112 @@ class ResultadoIOC(_Modelo):
     avisos: list[str] = []
     fuentes: list[FuenteConsultada] = []
     contenido_externo: Literal[True] = True
+
+
+# --- Informe con el Modelo Diamante (spec §7) ---------------------------------------------
+#
+# Entrada de `generar_informe_pdf`: la redacta Claude. Además del esquema de la spec, se
+# acotan largos y cantidades (el PDF no puede crecer sin límite) y se validan los formatos
+# de técnicas e IOCs. Los textos admiten cualquier carácter imprimible; el generador los
+# escapa y aplica defang antes de dibujarlos.
+
+_SIN_CONTROL = r"^[^\x00-\x08\x0b\x0c\x0e-\x1f\x7f]*$"
+TextoCorto = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=300, pattern=_SIN_CONTROL),
+]
+TextoLargo = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=4000, pattern=_SIN_CONTROL),
+]
+Confianza = Literal["alta", "media", "baja"]
+
+
+class _Informe(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Fuente(_Informe):
+    titulo: TextoCorto
+    url: HttpUrl
+
+    @field_validator("url")
+    @classmethod
+    def _solo_http(cls, valor: HttpUrl) -> HttpUrl:
+        if valor.scheme not in ("http", "https"):
+            raise ValueError("la URL debe ser http o https")
+        return valor
+
+
+class VerticeDiamante(_Informe):
+    descripcion: TextoLargo
+    evidencia: list[TextoLargo] = Field(
+        max_length=20, description="Hechos concretos que respaldan el vértice (de las tools)."
+    )
+    confianza: Confianza
+
+
+class MetaDiamante(_Informe):
+    fase_kill_chain: TextoCorto | None = None
+    resultado: TextoCorto | None = None
+    direccion: TextoCorto | None = Field(
+        default=None, description='Por ejemplo "adversario → infraestructura".'
+    )
+    metodologia: TextoCorto | None = None
+    recursos: TextoCorto | None = None
+
+
+class Diamante(_Informe):
+    adversario: VerticeDiamante
+    capacidad: VerticeDiamante
+    infraestructura: VerticeDiamante
+    victima: VerticeDiamante
+    meta: MetaDiamante
+
+
+class IOC(_Informe):
+    tipo: Literal["ip", "dominio", "hash", "url"]
+    valor: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2048)]
+    contexto: TextoCorto | None = None
+
+    @model_validator(mode="after")
+    def _valor_coincide_con_tipo(self) -> IOC:
+        # Import local: validators no depende de models y así se evita un ciclo.
+        from mcp_agente_cti.validators import ErrorValidacion, detectar_tipo_ioc
+
+        try:
+            detectado = detectar_tipo_ioc(self.valor)
+        except ErrorValidacion as e:
+            raise ValueError(str(e)) from None
+        if detectado != self.tipo:
+            raise ValueError(f"el valor parece de tipo '{detectado}', no '{self.tipo}'")
+        return self
+
+
+TecnicaId = Annotated[str, StringConstraints(pattern=r"^T\d{4}(\.\d{3})?$")]
+
+
+class InformeDiamante(_Informe):
+    """Análisis redactado por Claude a partir de los datos de las tools."""
+
+    titulo: TextoCorto
+    tipo_objetivo: Literal["cve", "ioc", "actor", "campana"]
+    objetivo: TextoCorto = Field(description='Por ejemplo "CVE-2026-12345" o "APT28".')
+    contexto_usuario: TextoLargo | None = Field(default=None, description="Sector, país, etc.")
+    resumen_ejecutivo: TextoLargo = Field(description="Máximo unas 150 palabras.")
+    diamante: Diamante
+    tecnicas_attck: list[TecnicaId] = Field(max_length=150, description="IDs T#### o T####.###")
+    iocs: list[IOC] = Field(max_length=200)
+    recomendaciones: list[TextoLargo] = Field(max_length=30)
+    nivel_confianza_global: Confianza
+    limitaciones: list[TextoLargo] = Field(max_length=20)
+    referencias: list[Fuente] = Field(max_length=100)
+    fecha: date
+
+    @field_validator("resumen_ejecutivo")
+    @classmethod
+    def _resumen_breve(cls, valor: str) -> str:
+        palabras = len(valor.split())
+        if palabras > 250:
+            raise ValueError(f"el resumen ejecutivo tiene {palabras} palabras; máximo ~150")
+        return valor
