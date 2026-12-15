@@ -1,6 +1,7 @@
 """Punto de entrada del servidor MCP (transporte stdio).
 
-Tools registradas: `buscar_cve` (fase 2), `buscar_actor` y `buscar_tecnica` (fase 3).
+Tools registradas: `buscar_cve` (fase 2), `buscar_actor` y `buscar_tecnica` (fase 3),
+`consultar_ioc` (fase 4).
 Regla crítica: nada en este proceso escribe en stdout salvo el propio transporte MCP.
 """
 
@@ -18,7 +19,7 @@ from mcp_agente_cti.config import (
     preparar_directorio_informes,
 )
 from mcp_agente_cti.dependencias import Dependencias
-from mcp_agente_cti.tools import actor, cve
+from mcp_agente_cti.tools import actor, cve, ioc
 
 NOMBRE_SERVIDOR = "agente-cti"
 INSTRUCCIONES = (
@@ -42,6 +43,7 @@ def crear_servidor(config: Config) -> MCPServer:
     deps = Dependencias.desde_config(config)
     cve.registrar(servidor, deps)
     actor.registrar(servidor, deps)
+    ioc.registrar(servidor, deps)
     return servidor
 
 

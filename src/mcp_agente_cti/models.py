@@ -8,9 +8,9 @@ parser lo recuerde (CLAUDE.md, regla 6).
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict
+from pydantic import AfterValidator, BaseModel, ConfigDict, field_validator
 
 MAX_TEXTO_EXTERNO = 2000
 _MARCA_TRUNCADO = " […]"
@@ -24,6 +24,27 @@ def truncar(texto: str, maximo: int = MAX_TEXTO_EXTERNO) -> str:
 
 
 TextoExterno = Annotated[str, AfterValidator(truncar)]
+
+MAX_ELEMENTOS_EXTERNOS = 50
+MAX_PROFUNDIDAD = 6
+
+
+def sanear(valor: Any, profundidad: int = 0) -> Any:
+    """Trunca recursivamente textos y listas de una estructura de datos de terceros."""
+    if profundidad > MAX_PROFUNDIDAD:
+        return None
+    if isinstance(valor, str):
+        return truncar(valor)
+    if isinstance(valor, list):
+        return [sanear(v, profundidad + 1) for v in valor[:MAX_ELEMENTOS_EXTERNOS]]
+    if isinstance(valor, dict):
+        return {
+            truncar(str(k), 100): sanear(v, profundidad + 1)
+            for k, v in list(valor.items())[:MAX_ELEMENTOS_EXTERNOS]
+        }
+    if valor is None or isinstance(valor, (bool, int, float)):
+        return valor
+    return truncar(str(valor))
 
 
 class _Modelo(BaseModel):
@@ -186,5 +207,56 @@ class ResultadoTecnica(_Modelo):
     deteccion: list[EstrategiaDeteccion] = []
     nota: str | None = None
     version_attack: str | None = None
+    fuentes: list[FuenteConsultada] = []
+    contenido_externo: Literal[True] = True
+
+
+# --- IOCs --------------------------------------------------------------------------------
+
+
+class Detecciones(_Modelo):
+    """Veredictos de los motores de VirusTotal en el último análisis."""
+
+    maliciosos: int = 0
+    sospechosos: int = 0
+    inofensivos: int = 0
+    no_detectados: int = 0
+
+
+class DetalleFuente(_Modelo):
+    """Resultado de una fuente de reputación. `disponible: false` si falta su clave;
+    `encontrado: false` si la fuente no conoce el IOC; `error` si la consulta falló."""
+
+    disponible: bool
+    motivo: str | None = None
+    encontrado: bool | None = None
+    error: str | None = None
+    datos: dict[str, Any] = {}
+
+    @field_validator("datos", mode="after")
+    @classmethod
+    def _sanear_datos(cls, valor: dict[str, Any]) -> dict[str, Any]:
+        return sanear(valor)
+
+
+class ResultadoIOC(_Modelo):
+    """Respuesta de `consultar_ioc`. Los campos de resumen consolidan las fuentes; el detalle
+    de cada una está en `detalle_fuentes`."""
+
+    tipo: Literal["ip", "dominio", "hash", "url"]
+    valor: str  # defanged
+    tipo_hash: Literal["md5", "sha1", "sha256"] | None = None
+    disponible: bool
+    motivo: str | None = None
+    detecciones: Detecciones | None = None
+    etiquetas: list[TextoExterno] = []
+    familias: list[TextoExterno] = []
+    primera_vez: str | None = None
+    ultima_vez: str | None = None
+    pais: TextoExterno | None = None
+    asn: int | None = None
+    propietario_as: TextoExterno | None = None
+    detalle_fuentes: dict[str, DetalleFuente] = {}
+    avisos: list[str] = []
     fuentes: list[FuenteConsultada] = []
     contenido_externo: Literal[True] = True
