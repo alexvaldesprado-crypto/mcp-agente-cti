@@ -17,7 +17,8 @@ import json
 import logging
 import random
 import time
-from typing import Any
+from dataclasses import dataclass
+from typing import Any, Literal
 
 import httpx
 
@@ -91,33 +92,68 @@ async def _leer_limitado(respuesta: httpx.Response, max_bytes: int, fuente: str)
     return b"".join(partes)
 
 
-async def _un_intento(
-    cliente: httpx.AsyncClient,
-    url: str,
-    fuente: str,
-    params: dict[str, str] | None,
-    headers: dict[str, str] | None,
-    max_bytes: int,
-) -> Any | None:
-    async with cliente.stream("GET", url, params=params, headers=headers) as respuesta:
+@dataclass(frozen=True)
+class _Peticion:
+    metodo: Literal["GET", "POST"]
+    url: str
+    fuente: str
+    params: dict[str, str] | None = None
+    headers: dict[str, str] | None = None
+    json_body: dict[str, Any] | None = None
+    form: dict[str, str] | None = None
+
+
+async def _un_intento(cliente: httpx.AsyncClient, p: _Peticion, max_bytes: int) -> Any | None:
+    async with cliente.stream(
+        p.metodo, p.url, params=p.params, headers=p.headers, json=p.json_body, data=p.form
+    ) as respuesta:
         estado = respuesta.status_code
         if estado == 404:
             return None
         if estado == 429 or estado >= 500:
             raise _Reintentable(
-                f"{fuente}: el servicio respondió HTTP {estado}",
+                f"{p.fuente}: el servicio respondió HTTP {estado}",
                 _retry_after(respuesta.headers.get("retry-after")),
             )
         if 300 <= estado < 400:
-            raise ErrorFuente(f"{fuente}: redirección HTTP {estado} no permitida")
+            raise ErrorFuente(f"{p.fuente}: redirección HTTP {estado} no permitida")
         if estado >= 400:
             detalle = " (¿límite de uso o clave inválida?)" if estado in (401, 403) else ""
-            raise ErrorFuente(f"{fuente}: el servicio respondió HTTP {estado}{detalle}")
-        cuerpo = await _leer_limitado(respuesta, max_bytes, fuente)
+            raise ErrorFuente(f"{p.fuente}: el servicio respondió HTTP {estado}{detalle}")
+        cuerpo = await _leer_limitado(respuesta, max_bytes, p.fuente)
     try:
         return json.loads(cuerpo)
     except ValueError as e:
-        raise ErrorFuente(f"{fuente}: la respuesta no es JSON válido") from e
+        raise ErrorFuente(f"{p.fuente}: la respuesta no es JSON válido") from e
+
+
+async def _con_reintentos(
+    cliente: httpx.AsyncClient,
+    peticion: _Peticion,
+    limitador: LimitadorRitmo | None,
+    max_bytes: int,
+    intentos: int,
+    espera_base_s: float,
+) -> Any | None:
+    fuente = peticion.fuente
+    for intento in range(1, intentos + 1):
+        if limitador is not None:
+            await limitador.esperar()
+        try:
+            return await _un_intento(cliente, peticion, max_bytes)
+        except _Reintentable as e:
+            mensaje, espera = str(e), e.espera
+        except httpx.TimeoutException:
+            mensaje, espera = f"{fuente}: tiempo de espera agotado", None
+        except httpx.TransportError as e:
+            mensaje, espera = f"{fuente}: error de red ({type(e).__name__})", None
+        if intento == intentos:
+            raise ErrorFuente(f"{mensaje}, tras {intentos} intentos")
+        if espera is None:
+            espera = espera_base_s * 2 ** (intento - 1) + random.uniform(0, espera_base_s / 2)  # noqa: S311
+        log.warning("%s; reintento %d/%d en %.1f s", mensaje, intento, intentos - 1, espera)
+        await _dormir(espera)
+    raise AssertionError("inalcanzable")  # pragma: no cover
 
 
 async def obtener_json(
@@ -137,21 +173,24 @@ async def obtener_json(
     Reintenta ante 429, 5xx, timeouts y errores de red, respetando `Retry-After` (acotado).
     Lanza `ErrorFuente` ante cualquier fallo definitivo.
     """
-    for intento in range(1, intentos + 1):
-        if limitador is not None:
-            await limitador.esperar()
-        try:
-            return await _un_intento(cliente, url, fuente, params, headers, max_bytes)
-        except _Reintentable as e:
-            mensaje, espera = str(e), e.espera
-        except httpx.TimeoutException:
-            mensaje, espera = f"{fuente}: tiempo de espera agotado", None
-        except httpx.TransportError as e:
-            mensaje, espera = f"{fuente}: error de red ({type(e).__name__})", None
-        if intento == intentos:
-            raise ErrorFuente(f"{mensaje}, tras {intentos} intentos")
-        if espera is None:
-            espera = espera_base_s * 2 ** (intento - 1) + random.uniform(0, espera_base_s / 2)  # noqa: S311
-        log.warning("%s; reintento %d/%d en %.1f s", mensaje, intento, intentos - 1, espera)
-        await _dormir(espera)
-    raise AssertionError("inalcanzable")  # pragma: no cover
+    peticion = _Peticion("GET", url, fuente, params=params, headers=headers)
+    return await _con_reintentos(cliente, peticion, limitador, max_bytes, intentos, espera_base_s)
+
+
+async def consultar_json_post(
+    cliente: httpx.AsyncClient,
+    url: str,
+    *,
+    fuente: str,
+    json_body: dict[str, Any] | None = None,
+    form: dict[str, str] | None = None,
+    headers: dict[str, str] | None = None,
+    limitador: LimitadorRitmo | None = None,
+    max_bytes: int = MAX_BYTES_POR_DEFECTO,
+    intentos: int = INTENTOS_POR_DEFECTO,
+    espera_base_s: float = 1.0,
+) -> Any | None:
+    """POST de **consulta** (idempotente, p. ej. las APIs de abuse.ch). Mismos controles que
+    `obtener_json`. Nunca usar para enviar muestras ni URLs a analizar."""
+    peticion = _Peticion("POST", url, fuente, headers=headers, json_body=json_body, form=form)
+    return await _con_reintentos(cliente, peticion, limitador, max_bytes, intentos, espera_base_s)
