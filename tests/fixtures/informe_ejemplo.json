@@ -1,0 +1,29 @@
+{
+  "titulo": "CVE-2024-3400 en PAN-OS: riesgo para banca en Chile",
+  "tipo_objetivo": "cve",
+  "objetivo": "CVE-2024-3400",
+  "contexto_usuario": "Sector bancario, Chile",
+  "resumen_ejecutivo": "Vulnerabilidad crítica (CVSS 10.0) de inyección de comandos en GlobalProtect de PAN-OS, incluida en CISA KEV y con EPSS 0,94. Existe explotación activa documentada. Las entidades que exponen GlobalProtect deben aplicar las versiones corregidas de inmediato y revisar indicadores de compromiso.",
+  "diamante": {
+    "adversario": {"descripcion": "Actor no atribuido con certeza; la explotación inicial se reportó como UTA0218.", "evidencia": ["Volexity atribuye la explotación inicial a UTA0218 (inventado para el ejemplo)."], "confianza": "baja"},
+    "capacidad": {"descripcion": "Inyección de comandos sin autenticación con privilegios de root en el firewall.", "evidencia": ["NVD: CVSS 3.1 10.0, CWE-77.", "CISA KEV: incluida el 2024-04-12, uso en ransomware 'Known'."], "confianza": "alta"},
+    "infraestructura": {"descripcion": "Servidores de C2 y descarga de cargas útiles; ver IOCs.", "evidencia": ["Descarga de la segunda etapa desde http://malicioso.example/update.py"], "confianza": "media"},
+    "victima": {"descripcion": "Organizaciones con GlobalProtect expuesto a Internet, incluida la banca.", "evidencia": [], "confianza": "media"},
+    "meta": {"fase_kill_chain": "Explotación", "resultado": "Ejecución remota de código", "direccion": "adversario → infraestructura → víctima", "metodologia": null, "recursos": "Exploit público"}
+  },
+  "tecnicas_attck": ["T1190", "T1059.004", "T1505.003"],
+  "iocs": [
+    {"tipo": "dominio", "valor": "malicioso.example", "contexto": "C2 (inventado)"},
+    {"tipo": "url", "valor": "http://malicioso.example/update.py", "contexto": "Segunda etapa"},
+    {"tipo": "ip", "valor": "8.8.8.8", "contexto": "IP de ejemplo, benigna"},
+    {"tipo": "hash", "valor": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "contexto": "Archivo de prueba EICAR"}
+  ],
+  "recomendaciones": ["Actualizar PAN-OS a 10.2.9-h1, 11.0.4-h1 o 11.1.2-h3 o superior.", "Buscar en los registros conexiones hacia malicioso.example y 8.8.8.8."],
+  "nivel_confianza_global": "media",
+  "limitaciones": ["La atribución del adversario se basa en una sola fuente."],
+  "referencias": [
+    {"titulo": "NVD: CVE-2024-3400", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400"},
+    {"titulo": "Aviso del fabricante", "url": "https://security.paloaltonetworks.com/CVE-2024-3400"}
+  ],
+  "fecha": "2026-12-15"
+}
