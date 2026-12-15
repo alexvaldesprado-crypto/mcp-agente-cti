@@ -36,6 +36,25 @@ Además expone el prompt **`investigar_amenaza(objetivo, contexto?)`**, que guí
 investigación completa, y dos resources: `cti://esquema/informe` (JSON Schema del informe) y
 `cti://guia/modelo-diamante` (vértices y criterios de confianza).
 
+### Contenido del informe
+
+Resumen ejecutivo, Modelo Diamante, técnicas ATT&CK, IOCs *defanged*, recomendaciones por plazo,
+limitaciones y referencias. Cuando hay evidencia, también cronología, vulnerabilidades
+relacionadas, impacto por ámbito y detección. Las secciones opcionales sin datos no aparecen, así
+que la extensión depende del caso.
+
+La sección **Trazabilidad** muestra qué modelo hizo el análisis y de dónde salió cada referencia:
+
+| Origen | Significado |
+|---|---|
+| `mcp` | Dato devuelto por una tool de este servidor |
+| `web_leida` | Página pública que leyó Claude |
+| `web_resumen` | Solo se vio el resumen de un buscador (confianza baja) |
+| `usuario` | Aportada por el usuario |
+
+El modelo y el origen los **declara Claude**. El servidor solo rechaza un origen `mcp` cuya URL no
+corresponda a sus fuentes; no puede comprobar el resto.
+
 ### Fuentes
 
 | Fuente | Para qué | Clave |
@@ -175,7 +194,10 @@ Los fixtures de `tests/fixtures/` son públicos o inventados; su origen está en
 
 ## Limitaciones
 
-- Los informes se generan con asistencia de IA: **valida los hallazgos antes de actuar**.
+- Los informes se generan con asistencia de IA: **valida los hallazgos antes de actuar**. El
+  análisis puede cambiar según el modelo, aunque los datos de las tools sean los mismos.
+- Claude puede complementar con fuentes web si el host lo permite; esa parte es menos reproducible
+  que los datos de las tools.
 - Las APIs gratuitas tienen límites de uso (VirusTotal: 4 consultas por minuto); la caché local
   reduce las repeticiones.
 - Solo cubre ATT&CK Enterprise.
