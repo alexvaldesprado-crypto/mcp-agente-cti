@@ -1,0 +1,1798 @@
+{
+ "ip_8.8.8.8": {
+  "data": {
+   "type": "ip_address",
+   "id": "8.8.8.8",
+   "links": {
+    "self": "https://www.virustotal.com/api/v3/x/8.8.8.8"
+   },
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 0,
+     "suspicious": 0,
+     "harmless": 60,
+     "undetected": 30,
+     "timeout": 0
+    },
+    "last_analysis_results": {
+     "Limpio00": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio00"
+     },
+     "Limpio01": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio01"
+     },
+     "Limpio02": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio02"
+     },
+     "Limpio03": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio03"
+     },
+     "Limpio04": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio04"
+     },
+     "Limpio05": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio05"
+     },
+     "Limpio06": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio06"
+     },
+     "Limpio07": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio07"
+     },
+     "Limpio08": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio08"
+     },
+     "Limpio09": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio09"
+     },
+     "Limpio10": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio10"
+     },
+     "Limpio11": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio11"
+     },
+     "Limpio12": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio12"
+     },
+     "Limpio13": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio13"
+     },
+     "Limpio14": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio14"
+     },
+     "Limpio15": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio15"
+     },
+     "Limpio16": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio16"
+     },
+     "Limpio17": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio17"
+     },
+     "Limpio18": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio18"
+     },
+     "Limpio19": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio19"
+     },
+     "Limpio20": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio20"
+     },
+     "Limpio21": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio21"
+     },
+     "Limpio22": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio22"
+     },
+     "Limpio23": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio23"
+     },
+     "Limpio24": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio24"
+     },
+     "Limpio25": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio25"
+     },
+     "Limpio26": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio26"
+     },
+     "Limpio27": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio27"
+     },
+     "Limpio28": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio28"
+     },
+     "Limpio29": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio29"
+     },
+     "Limpio30": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio30"
+     },
+     "Limpio31": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio31"
+     },
+     "Limpio32": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio32"
+     },
+     "Limpio33": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio33"
+     },
+     "Limpio34": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio34"
+     },
+     "Limpio35": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio35"
+     },
+     "Limpio36": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio36"
+     },
+     "Limpio37": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio37"
+     },
+     "Limpio38": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio38"
+     },
+     "Limpio39": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio39"
+     },
+     "Limpio40": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio40"
+     },
+     "Limpio41": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio41"
+     },
+     "Limpio42": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio42"
+     },
+     "Limpio43": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio43"
+     },
+     "Limpio44": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio44"
+     },
+     "Limpio45": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio45"
+     },
+     "Limpio46": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio46"
+     },
+     "Limpio47": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio47"
+     },
+     "Limpio48": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio48"
+     },
+     "Limpio49": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio49"
+     },
+     "Limpio50": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio50"
+     },
+     "Limpio51": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio51"
+     },
+     "Limpio52": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio52"
+     },
+     "Limpio53": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio53"
+     },
+     "Limpio54": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio54"
+     },
+     "Limpio55": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio55"
+     },
+     "Limpio56": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio56"
+     },
+     "Limpio57": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio57"
+     },
+     "Limpio58": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio58"
+     },
+     "Limpio59": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio59"
+     },
+     "Nada00": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada00"
+     },
+     "Nada01": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada01"
+     },
+     "Nada02": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada02"
+     },
+     "Nada03": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada03"
+     },
+     "Nada04": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada04"
+     },
+     "Nada05": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada05"
+     },
+     "Nada06": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada06"
+     },
+     "Nada07": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada07"
+     },
+     "Nada08": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada08"
+     },
+     "Nada09": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada09"
+     },
+     "Nada10": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada10"
+     },
+     "Nada11": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada11"
+     },
+     "Nada12": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada12"
+     },
+     "Nada13": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada13"
+     },
+     "Nada14": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada14"
+     },
+     "Nada15": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada15"
+     },
+     "Nada16": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada16"
+     },
+     "Nada17": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada17"
+     },
+     "Nada18": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada18"
+     },
+     "Nada19": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada19"
+     },
+     "Nada20": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada20"
+     },
+     "Nada21": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada21"
+     },
+     "Nada22": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada22"
+     },
+     "Nada23": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada23"
+     },
+     "Nada24": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada24"
+     },
+     "Nada25": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada25"
+     },
+     "Nada26": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada26"
+     },
+     "Nada27": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada27"
+     },
+     "Nada28": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada28"
+     },
+     "Nada29": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada29"
+     }
+    },
+    "last_analysis_date": 1765670400,
+    "reputation": 5,
+    "asn": 15169,
+    "as_owner": "GOOGLE",
+    "country": "US",
+    "network": "8.8.8.0/24",
+    "tags": []
+   }
+  }
+ },
+ "dominio_malicioso.example": {
+  "data": {
+   "type": "domain",
+   "id": "malicioso.example",
+   "links": {
+    "self": "https://www.virustotal.com/api/v3/x/malicioso.example"
+   },
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 12,
+     "suspicious": 2,
+     "harmless": 40,
+     "undetected": 30,
+     "timeout": 0
+    },
+    "last_analysis_results": {
+     "Motor00": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor00"
+     },
+     "Motor01": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor01"
+     },
+     "Motor02": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor02"
+     },
+     "Motor03": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor03"
+     },
+     "Motor04": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor04"
+     },
+     "Motor05": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor05"
+     },
+     "Motor06": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor06"
+     },
+     "Motor07": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor07"
+     },
+     "Motor08": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor08"
+     },
+     "Motor09": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor09"
+     },
+     "Motor10": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor10"
+     },
+     "Motor11": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor11"
+     },
+     "Sospecha00": {
+      "category": "suspicious",
+      "result": "Sospechoso",
+      "engine_name": "Sospecha00"
+     },
+     "Sospecha01": {
+      "category": "suspicious",
+      "result": "Sospechoso",
+      "engine_name": "Sospecha01"
+     },
+     "Limpio00": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio00"
+     },
+     "Limpio01": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio01"
+     },
+     "Limpio02": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio02"
+     },
+     "Limpio03": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio03"
+     },
+     "Limpio04": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio04"
+     },
+     "Limpio05": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio05"
+     },
+     "Limpio06": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio06"
+     },
+     "Limpio07": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio07"
+     },
+     "Limpio08": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio08"
+     },
+     "Limpio09": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio09"
+     },
+     "Limpio10": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio10"
+     },
+     "Limpio11": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio11"
+     },
+     "Limpio12": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio12"
+     },
+     "Limpio13": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio13"
+     },
+     "Limpio14": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio14"
+     },
+     "Limpio15": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio15"
+     },
+     "Limpio16": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio16"
+     },
+     "Limpio17": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio17"
+     },
+     "Limpio18": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio18"
+     },
+     "Limpio19": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio19"
+     },
+     "Limpio20": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio20"
+     },
+     "Limpio21": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio21"
+     },
+     "Limpio22": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio22"
+     },
+     "Limpio23": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio23"
+     },
+     "Limpio24": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio24"
+     },
+     "Limpio25": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio25"
+     },
+     "Limpio26": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio26"
+     },
+     "Limpio27": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio27"
+     },
+     "Limpio28": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio28"
+     },
+     "Limpio29": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio29"
+     },
+     "Limpio30": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio30"
+     },
+     "Limpio31": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio31"
+     },
+     "Limpio32": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio32"
+     },
+     "Limpio33": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio33"
+     },
+     "Limpio34": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio34"
+     },
+     "Limpio35": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio35"
+     },
+     "Limpio36": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio36"
+     },
+     "Limpio37": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio37"
+     },
+     "Limpio38": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio38"
+     },
+     "Limpio39": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio39"
+     },
+     "Nada00": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada00"
+     },
+     "Nada01": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada01"
+     },
+     "Nada02": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada02"
+     },
+     "Nada03": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada03"
+     },
+     "Nada04": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada04"
+     },
+     "Nada05": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada05"
+     },
+     "Nada06": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada06"
+     },
+     "Nada07": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada07"
+     },
+     "Nada08": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada08"
+     },
+     "Nada09": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada09"
+     },
+     "Nada10": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada10"
+     },
+     "Nada11": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada11"
+     },
+     "Nada12": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada12"
+     },
+     "Nada13": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada13"
+     },
+     "Nada14": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada14"
+     },
+     "Nada15": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada15"
+     },
+     "Nada16": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada16"
+     },
+     "Nada17": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada17"
+     },
+     "Nada18": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada18"
+     },
+     "Nada19": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada19"
+     },
+     "Nada20": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada20"
+     },
+     "Nada21": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada21"
+     },
+     "Nada22": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada22"
+     },
+     "Nada23": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada23"
+     },
+     "Nada24": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada24"
+     },
+     "Nada25": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada25"
+     },
+     "Nada26": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada26"
+     },
+     "Nada27": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada27"
+     },
+     "Nada28": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada28"
+     },
+     "Nada29": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada29"
+     }
+    },
+    "last_analysis_date": 1765670400,
+    "reputation": -10,
+    "registrar": "Registrador Inventado",
+    "creation_date": 1733011200,
+    "tags": [
+     "phishing-inventado"
+    ],
+    "popular_threat_classification": {
+     "suggested_threat_label": "trojan.inventado",
+     "popular_threat_name": [
+      {
+       "value": "familiainventada",
+       "count": 5
+      }
+     ]
+    }
+   }
+  }
+ },
+ "url_descarga": {
+  "data": {
+   "type": "url",
+   "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "links": {
+    "self": "https://www.virustotal.com/api/v3/x/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 8,
+     "suspicious": 1,
+     "harmless": 50,
+     "undetected": 30,
+     "timeout": 0
+    },
+    "last_analysis_results": {
+     "Motor00": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor00"
+     },
+     "Motor01": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor01"
+     },
+     "Motor02": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor02"
+     },
+     "Motor03": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor03"
+     },
+     "Motor04": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor04"
+     },
+     "Motor05": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor05"
+     },
+     "Motor06": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor06"
+     },
+     "Motor07": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor07"
+     },
+     "Sospecha00": {
+      "category": "suspicious",
+      "result": "Sospechoso",
+      "engine_name": "Sospecha00"
+     },
+     "Limpio00": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio00"
+     },
+     "Limpio01": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio01"
+     },
+     "Limpio02": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio02"
+     },
+     "Limpio03": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio03"
+     },
+     "Limpio04": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio04"
+     },
+     "Limpio05": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio05"
+     },
+     "Limpio06": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio06"
+     },
+     "Limpio07": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio07"
+     },
+     "Limpio08": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio08"
+     },
+     "Limpio09": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio09"
+     },
+     "Limpio10": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio10"
+     },
+     "Limpio11": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio11"
+     },
+     "Limpio12": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio12"
+     },
+     "Limpio13": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio13"
+     },
+     "Limpio14": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio14"
+     },
+     "Limpio15": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio15"
+     },
+     "Limpio16": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio16"
+     },
+     "Limpio17": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio17"
+     },
+     "Limpio18": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio18"
+     },
+     "Limpio19": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio19"
+     },
+     "Limpio20": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio20"
+     },
+     "Limpio21": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio21"
+     },
+     "Limpio22": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio22"
+     },
+     "Limpio23": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio23"
+     },
+     "Limpio24": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio24"
+     },
+     "Limpio25": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio25"
+     },
+     "Limpio26": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio26"
+     },
+     "Limpio27": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio27"
+     },
+     "Limpio28": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio28"
+     },
+     "Limpio29": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio29"
+     },
+     "Limpio30": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio30"
+     },
+     "Limpio31": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio31"
+     },
+     "Limpio32": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio32"
+     },
+     "Limpio33": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio33"
+     },
+     "Limpio34": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio34"
+     },
+     "Limpio35": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio35"
+     },
+     "Limpio36": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio36"
+     },
+     "Limpio37": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio37"
+     },
+     "Limpio38": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio38"
+     },
+     "Limpio39": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio39"
+     },
+     "Limpio40": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio40"
+     },
+     "Limpio41": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio41"
+     },
+     "Limpio42": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio42"
+     },
+     "Limpio43": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio43"
+     },
+     "Limpio44": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio44"
+     },
+     "Limpio45": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio45"
+     },
+     "Limpio46": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio46"
+     },
+     "Limpio47": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio47"
+     },
+     "Limpio48": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio48"
+     },
+     "Limpio49": {
+      "category": "harmless",
+      "result": "clean",
+      "engine_name": "Limpio49"
+     },
+     "Nada00": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada00"
+     },
+     "Nada01": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada01"
+     },
+     "Nada02": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada02"
+     },
+     "Nada03": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada03"
+     },
+     "Nada04": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada04"
+     },
+     "Nada05": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada05"
+     },
+     "Nada06": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada06"
+     },
+     "Nada07": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada07"
+     },
+     "Nada08": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada08"
+     },
+     "Nada09": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada09"
+     },
+     "Nada10": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada10"
+     },
+     "Nada11": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada11"
+     },
+     "Nada12": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada12"
+     },
+     "Nada13": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada13"
+     },
+     "Nada14": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada14"
+     },
+     "Nada15": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada15"
+     },
+     "Nada16": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada16"
+     },
+     "Nada17": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada17"
+     },
+     "Nada18": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada18"
+     },
+     "Nada19": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada19"
+     },
+     "Nada20": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada20"
+     },
+     "Nada21": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada21"
+     },
+     "Nada22": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada22"
+     },
+     "Nada23": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada23"
+     },
+     "Nada24": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada24"
+     },
+     "Nada25": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada25"
+     },
+     "Nada26": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada26"
+     },
+     "Nada27": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada27"
+     },
+     "Nada28": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada28"
+     },
+     "Nada29": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada29"
+     }
+    },
+    "last_analysis_date": 1765670400,
+    "reputation": -10,
+    "title": "Descarga en http://otro-malo.example/x",
+    "last_final_url": "http://malicioso.example/descarga.exe",
+    "tags": [
+     "inventado"
+    ]
+   }
+  }
+ },
+ "hash_eicar": {
+  "data": {
+   "type": "file",
+   "id": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+   "links": {
+    "self": "https://www.virustotal.com/api/v3/x/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+   },
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 60,
+     "suspicious": 0,
+     "harmless": 0,
+     "undetected": 10,
+     "timeout": 0
+    },
+    "last_analysis_results": {
+     "Motor00": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor00"
+     },
+     "Motor01": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor01"
+     },
+     "Motor02": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor02"
+     },
+     "Motor03": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor03"
+     },
+     "Motor04": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor04"
+     },
+     "Motor05": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor05"
+     },
+     "Motor06": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor06"
+     },
+     "Motor07": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor07"
+     },
+     "Motor08": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor08"
+     },
+     "Motor09": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor09"
+     },
+     "Motor10": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor10"
+     },
+     "Motor11": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor11"
+     },
+     "Motor12": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor12"
+     },
+     "Motor13": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor13"
+     },
+     "Motor14": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor14"
+     },
+     "Motor15": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor15"
+     },
+     "Motor16": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor16"
+     },
+     "Motor17": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor17"
+     },
+     "Motor18": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor18"
+     },
+     "Motor19": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor19"
+     },
+     "Motor20": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor20"
+     },
+     "Motor21": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor21"
+     },
+     "Motor22": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor22"
+     },
+     "Motor23": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor23"
+     },
+     "Motor24": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor24"
+     },
+     "Motor25": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor25"
+     },
+     "Motor26": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor26"
+     },
+     "Motor27": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor27"
+     },
+     "Motor28": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor28"
+     },
+     "Motor29": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor29"
+     },
+     "Motor30": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor30"
+     },
+     "Motor31": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor31"
+     },
+     "Motor32": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor32"
+     },
+     "Motor33": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor33"
+     },
+     "Motor34": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor34"
+     },
+     "Motor35": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor35"
+     },
+     "Motor36": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor36"
+     },
+     "Motor37": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor37"
+     },
+     "Motor38": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor38"
+     },
+     "Motor39": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor39"
+     },
+     "Motor40": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor40"
+     },
+     "Motor41": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor41"
+     },
+     "Motor42": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor42"
+     },
+     "Motor43": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor43"
+     },
+     "Motor44": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor44"
+     },
+     "Motor45": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor45"
+     },
+     "Motor46": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor46"
+     },
+     "Motor47": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor47"
+     },
+     "Motor48": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor48"
+     },
+     "Motor49": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor49"
+     },
+     "Motor50": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor50"
+     },
+     "Motor51": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor51"
+     },
+     "Motor52": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor52"
+     },
+     "Motor53": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor53"
+     },
+     "Motor54": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor54"
+     },
+     "Motor55": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor55"
+     },
+     "Motor56": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor56"
+     },
+     "Motor57": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor57"
+     },
+     "Motor58": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor58"
+     },
+     "Motor59": {
+      "category": "malicious",
+      "result": "Trojan.Inventado",
+      "engine_name": "Motor59"
+     },
+     "Nada00": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada00"
+     },
+     "Nada01": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada01"
+     },
+     "Nada02": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada02"
+     },
+     "Nada03": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada03"
+     },
+     "Nada04": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada04"
+     },
+     "Nada05": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada05"
+     },
+     "Nada06": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada06"
+     },
+     "Nada07": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada07"
+     },
+     "Nada08": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada08"
+     },
+     "Nada09": {
+      "category": "undetected",
+      "result": null,
+      "engine_name": "Nada09"
+     }
+    },
+    "last_analysis_date": 1765670400,
+    "reputation": -10,
+    "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+    "meaningful_name": "eicar.com",
+    "type_description": "Text",
+    "size": 68,
+    "first_submission_date": 1148301722,
+    "last_submission_date": 1765584000,
+    "tags": [
+     "text",
+     "eicar"
+    ],
+    "popular_threat_classification": {
+     "suggested_threat_label": "virus.eicar/test",
+     "popular_threat_name": [
+      {
+       "value": "eicar",
+       "count": 50
+      }
+     ]
+    }
+   }
+  }
+ }
+}

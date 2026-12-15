@@ -1,0 +1,20 @@
+{
+ "data": {
+  "ipAddress": "8.8.8.8",
+  "isPublic": true,
+  "ipVersion": 4,
+  "isWhitelisted": true,
+  "abuseConfidenceScore": 0,
+  "countryCode": "US",
+  "usageType": "Content Delivery Network",
+  "isp": "Google LLC",
+  "domain": "google.com",
+  "hostnames": [
+   "dns.google"
+  ],
+  "isTor": false,
+  "totalReports": 3,
+  "numDistinctUsers": 2,
+  "lastReportedAt": "2026-12-01T10:00:00+00:00"
+ }
+}

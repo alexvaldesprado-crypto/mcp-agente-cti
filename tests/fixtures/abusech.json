@@ -1,0 +1,113 @@
+{
+ "threatfox_dominio": {
+  "query_status": "ok",
+  "data": [
+   {
+    "id": "999001",
+    "ioc": "malicioso.example",
+    "ioc_type": "domain",
+    "threat_type": "botnet_cc",
+    "malware": "win.inventado",
+    "malware_printable": "FamiliaInventada",
+    "confidence_level": 90,
+    "first_seen": "2026-11-20 10:00:00 UTC",
+    "last_seen": "2026-12-10 08:00:00 UTC",
+    "reporter": "investigador_inventado",
+    "reference": "https://blog.example/analisis",
+    "tags": [
+     "c2",
+     "inventado"
+    ]
+   }
+  ]
+ },
+ "threatfox_sin_resultado": {
+  "query_status": "no_result",
+  "data": "Your search did not yield any results"
+ },
+ "urlhaus_host": {
+  "query_status": "ok",
+  "urlhaus_reference": "https://urlhaus.abuse.ch/host/malicioso.example/",
+  "host": "malicioso.example",
+  "firstseen": "2026-11-18 12:00:00 UTC",
+  "url_count": "2",
+  "blacklists": {
+   "spamhaus_dbl": "not listed"
+  },
+  "urls": [
+   {
+    "url": "http://malicioso.example/descarga.exe",
+    "url_status": "online",
+    "threat": "malware_download",
+    "date_added": "2026-11-18 12:00:00 UTC",
+    "tags": [
+     "exe",
+     "inventado"
+    ]
+   },
+   {
+    "url": "http://malicioso.example/otra.zip",
+    "url_status": "offline",
+    "threat": "malware_download",
+    "date_added": "2026-11-19 12:00:00 UTC",
+    "tags": [
+     "zip"
+    ]
+   }
+  ]
+ },
+ "urlhaus_url": {
+  "query_status": "ok",
+  "urlhaus_reference": "https://urlhaus.abuse.ch/url/999002/",
+  "url": "http://malicioso.example/descarga.exe",
+  "url_status": "online",
+  "threat": "malware_download",
+  "date_added": "2026-11-18 12:00:00 UTC",
+  "last_online": "2026-12-12 00:00:00 UTC",
+  "tags": [
+   "exe"
+  ],
+  "payloads": [
+   {
+    "response_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+    "file_type": "exe",
+    "signature": "FamiliaInventada",
+    "firstseen": "2026-11-18"
+   }
+  ]
+ },
+ "urlhaus_sin_resultado": {
+  "query_status": "no_results"
+ },
+ "malwarebazaar_eicar": {
+  "query_status": "ok",
+  "data": [
+   {
+    "sha256_hash": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+    "md5_hash": "44d88612fea8a8f36de82e1278abb02f",
+    "sha1_hash": "3395856ce81f2b7382dee72602f798b642f14140",
+    "signature": "EICAR-Test",
+    "file_name": "eicar.com",
+    "file_type": "txt",
+    "first_seen": "2026-01-01 00:00:00",
+    "last_seen": "2026-12-01 00:00:00",
+    "origin_country": "CL",
+    "tags": [
+     "eicar",
+     "test"
+    ],
+    "yara_rules": [
+     {
+      "rule_name": "regla_inventada_eicar"
+     }
+    ]
+   }
+  ]
+ },
+ "malwarebazaar_sin_resultado": {
+  "query_status": "hash_not_found"
+ },
+ "rechazada": {
+  "query_status": "illegal_search_term"
+ }
+}
