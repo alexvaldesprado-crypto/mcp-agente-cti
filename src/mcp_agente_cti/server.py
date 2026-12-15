@@ -1,7 +1,8 @@
 """Punto de entrada del servidor MCP (transporte stdio).
 
 Tools registradas: `buscar_cve` (fase 2), `buscar_actor` y `buscar_tecnica` (fase 3),
-`consultar_ioc` (fase 4).
+`consultar_ioc` (fase 4) y `generar_informe_pdf`, más el prompt `investigar_amenaza` y
+los resources del informe y del Modelo Diamante (fase 5).
 Regla crítica: nada en este proceso escribe en stdout salvo el propio transporte MCP.
 """
 
@@ -19,7 +20,8 @@ from mcp_agente_cti.config import (
     preparar_directorio_informes,
 )
 from mcp_agente_cti.dependencias import Dependencias
-from mcp_agente_cti.tools import actor, cve, ioc
+from mcp_agente_cti.prompts import diamante
+from mcp_agente_cti.tools import actor, cve, informe, ioc
 
 NOMBRE_SERVIDOR = "agente-cti"
 INSTRUCCIONES = (
@@ -44,6 +46,8 @@ def crear_servidor(config: Config) -> MCPServer:
     cve.registrar(servidor, deps)
     actor.registrar(servidor, deps)
     ioc.registrar(servidor, deps)
+    informe.registrar(servidor, deps)
+    diamante.registrar(servidor)
     return servidor
 
 

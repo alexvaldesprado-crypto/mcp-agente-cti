@@ -47,6 +47,7 @@ async def test_handshake_stdio(tmp_path: Path) -> None:
         "buscar_cve",
         "buscar_tecnica",
         "consultar_ioc",
+        "generar_informe_pdf",
     ]
 
 
