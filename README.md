@@ -4,13 +4,25 @@ Servidor [MCP](https://modelcontextprotocol.io) local, en Python, que da a Claud
 Claude Code) herramientas de **Cyber Threat Intelligence**: consulta CVEs, indicadores de
 compromiso (IOCs) y MITRE ATT&CK, y genera **informes PDF con el Modelo Diamante**.
 
-El razonamiento lo hace Claude, dentro de tu suscripción. El servidor solo consulta las fuentes,
+El razonamiento lo hace Claude, con tu propia cuenta. El servidor solo consulta las fuentes,
 normaliza los datos y genera el PDF: **no llama a ningún LLM ni necesita una API key de
-Anthropic**.
+Anthropic**. Como MCP es un estándar abierto, también se puede conectar a
+[otros clientes y modelos](#otros-clientes-y-modelos).
 
 ![Informe PDF de ejemplo generado por el servidor](docs/demo.gif)
 
 *Informe de ejemplo sobre CVE-2024-3400. La atribución y los IOCs son inventados.*
+
+## Qué es y qué no es
+
+Es un programa local que le da herramientas a un asistente de IA. **No incluye ninguna IA**: el
+producto son las herramientas y el formato del informe, y el modelo es intercambiable.
+
+| Pieza | Qué hace | Ejemplo |
+|---|---|---|
+| Cliente (*host*) | Conversa contigo y conecta las otras piezas | Claude Code, Claude Desktop |
+| Modelo | Razona, elige las tools y redacta el análisis | Claude |
+| Servidor MCP | Consulta las fuentes y genera el PDF | `mcp-agente-cti` |
 
 ## Cómo funciona
 
@@ -21,6 +33,17 @@ mcp-agente-cti                ── valida, consulta, normaliza, cachea y gener
         │ HTTPS (solo lectura)
 NVD · CISA KEV · FIRST EPSS · MITRE ATT&CK · VirusTotal · abuse.ch · AbuseIPDB
 ```
+
+1. El cliente inicia el servidor en tu equipo y recibe la lista de tools con su descripción.
+2. Tú escribes lo que necesitas, por ejemplo "investiga APT28".
+3. El modelo lee tu mensaje y las descripciones, y decide qué tools usar.
+4. El servidor valida la entrada, consulta las fuentes y devuelve los datos.
+5. El modelo los analiza y te responde. Si pides el PDF, envía el análisis al servidor, que lo
+   genera en tu equipo.
+
+> **Privacidad:** aunque el servidor es local, tus mensajes y los resultados de las tools llegan
+> al proveedor del modelo (salvo que uses un modelo local), y los IOCs que consultas, a las
+> fuentes de reputación. Tenlo en cuenta con casos confidenciales.
 
 ### Tools
 
@@ -33,7 +56,8 @@ NVD · CISA KEV · FIRST EPSS · MITRE ATT&CK · VirusTotal · abuse.ch · Abuse
 | `generar_informe_pdf(informe, abrir?)` | PDF del análisis con el Modelo Diamante en tu carpeta de informes |
 
 Además expone el prompt **`investigar_amenaza(objetivo, contexto?)`**, que guía a Claude en una
-investigación completa, y dos resources: `cti://esquema/informe` (JSON Schema del informe) y
+investigación completa (es una plantilla opcional: las tools funcionan igual sin ella), y dos
+resources: `cti://esquema/informe` (JSON Schema del informe) y
 `cti://guia/modelo-diamante` (vértices y criterios de confianza).
 
 ### Contenido del informe
@@ -74,7 +98,9 @@ Sin ninguna clave funcionan los CVEs y ATT&CK; `consultar_ioc` responde `disponi
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (instala por su cuenta la
   versión de Python que fija el proyecto, 3.14; el código es compatible con 3.11 o superior).
 - git.
-- Claude Code o Claude Desktop.
+- Un cliente compatible con MCP y acceso a un modelo. El servidor no exige ninguna suscripción,
+  pero el cliente puede hacerlo: Claude Code
+  [requiere un plan de pago o una cuenta de Console](https://code.claude.com/docs/en/setup).
 - Opcional, para abrir el PDF automáticamente: `xdg-open` (Linux) u `open` (macOS).
 
 ## Instalación
@@ -136,6 +162,38 @@ Desktop:
 ```
 
 Si Claude Desktop no encuentra `uv`, usa su ruta absoluta en `command` (la muestra `which uv`).
+
+### Otros clientes y modelos
+
+El servidor se conecta al **cliente**, no directamente al modelo. Cualquier cliente que admita
+servidores MCP locales por stdio lo inicia con el mismo comando:
+
+```bash
+uv run --directory /ruta/absoluta/mcp-agente-cti mcp-agente-cti
+```
+
+| Cliente | Cómo registrarlo |
+|---|---|
+| [Codex CLI](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | `codex mcp add agente-cti -- uv run --directory /ruta/absoluta/mcp-agente-cti mcp-agente-cti` |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md) | El JSON de Claude Desktop, en `~/.gemini/settings.json` |
+| [GitHub Copilot en VS Code](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration) | El mismo JSON, en `~/.copilot/mcp-config.json`, con `"type": "stdio"` y `"tools": ["*"]` dentro de `agente-cti` |
+| [LM Studio](https://lmstudio.ai/docs/app/mcp) (modelos locales) | El mismo JSON, en *Program > Install > Edit mcp.json* |
+
+Si el archivo ya existe, agrega `agente-cti` dentro de su `mcpServers` en vez de reemplazarlo.
+
+- **Solo se ha probado con Claude Code.** El resto se basa en la documentación de cada cliente,
+  revisada en diciembre de 2026, y puede cambiar.
+- **La calidad depende del modelo**: uno pequeño puede elegir mal las tools o no completar el
+  esquema del informe. Además, no todos los clientes admiten prompts y resources.
+- **ChatGPT en la web no puede usarlo**: se conecta a
+  [servidores remotos por HTTP](https://developers.openai.com/api/docs/guides/developer-mode), y
+  este es local.
+
+### Compartirlo con otra persona
+
+Basta con el enlace de este repositorio. Cada persona instala y ejecuta **su propia copia**, con
+su cuenta del cliente y sus propias claves de API: no usa tu equipo ni tus datos. No compartas tu
+`.env`.
 
 ## Uso
 
