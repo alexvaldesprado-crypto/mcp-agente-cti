@@ -1,0 +1,46 @@
+[project]
+name = "mcp-agente-cti"
+version = "0.1.0"
+description = "Servidor MCP local de Cyber Threat Intelligence: CVEs, IOCs, MITRE ATT&CK e informes PDF con el Modelo Diamante."
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.3.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+mcp-agente-cti = "mcp_agente_cti.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Los .md (spec, CLAUDE) son documentos del autor: ruff no debe reformatear sus bloques de código.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+# S: reglas de seguridad (bandit); T20: prohíbe print() (corrompería el transporte stdio).
+select = ["E", "F", "I", "UP", "B", "S", "T20"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert es válido en tests

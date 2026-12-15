@@ -1,0 +1,2 @@
+# Fingerprints de falsos positivos revisados uno a uno (p. ej. hashes de fixtures públicos).
+# Formato: <commit>:<archivo>:<regla>:<línea>  — agregar un comentario con el motivo.
