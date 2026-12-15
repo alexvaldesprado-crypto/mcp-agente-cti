@@ -32,8 +32,10 @@ HTTP_TIMEOUT_S = 10.0
 NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 EPSS_URL = "https://api.first.org/data/v1/epss"
+# Repositorio oficial actual de ATT&CK en STIX 2.1 (mitre/cti es el legado en STIX 2.0).
 ATTCK_URL = (
-    "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+    "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/"
+    "enterprise-attack/enterprise-attack.json"
 )
 VT_URL = "https://www.virustotal.com/api/v3"
 

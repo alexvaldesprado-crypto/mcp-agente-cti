@@ -1,6 +1,6 @@
 # Especificación: Servidor MCP del Agente CTI
 
-**Versión:** 0.2 (borrador)
+**Versión:** 0.3 (borrador)
 **Autor:** Alex
 **Fecha:** diciembre 2026
 **Estado:** diseño, listo para implementar por fases
@@ -136,7 +136,7 @@ mcp-agente-cti/
 | NVD API 2.0 | Detalle de un CVE | `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={id}` | Opcional (`NVD_API_KEY`, sube el límite de uso) | 24 h |
 | CISA KEV | ¿Explotado activamente? | `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` | No | 24 h (archivo completo) |
 | FIRST EPSS | Probabilidad de explotación | `https://api.first.org/data/v1/epss?cve={id}` | No | 24 h |
-| MITRE ATT&CK | Grupos, técnicas y software | `https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json` | No | 7 días (bundle STIX completo, se indexa en memoria) |
+| MITRE ATT&CK | Grupos, técnicas y software | `https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json` (STIX 2.1; `mitre/cti` es el repositorio legado en STIX 2.0) | No | 7 días (bundle STIX completo, se indexa en memoria) |
 | VirusTotal v3 | Reputación de IOCs | `https://www.virustotal.com/api/v3/{files|ip_addresses|domains|urls}/{id}` | Sí (`VT_API_KEY`, plan gratuito: 4 req/min) | 6 h |
 
 > Verificar en la documentación de cada fuente que los endpoints y límites siguen vigentes antes de implementar.
@@ -410,5 +410,6 @@ claude mcp add agente-cti -- uv run --directory /ruta/absoluta/mcp-agente-cti mc
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 0.3 | 2026-12-14 | Fuente ATT&CK: `mitre-attack/attack-stix-data` (STIX 2.1) en vez de `mitre/cti` |
 | 0.2 | 2026-12-14 | `generar_informe_pdf`: ruta absoluta en la respuesta, parámetro `abrir`, carpeta configurable, sin sobrescritura; nuevos controles de seguridad; criterios de la fase 5 actualizados |
 | 0.1 | 2026-12-14 | Versión inicial |

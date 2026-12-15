@@ -1,4 +1,4 @@
-"""Objetos compartidos por las tools durante la vida del servidor (caché, limitadores)."""
+"""Objetos compartidos por las tools durante la vida del servidor (caché, limitadores, índices)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from mcp_agente_cti.cache import CacheDisco
 from mcp_agente_cti.config import Config
 from mcp_agente_cti.sources import nvd
+from mcp_agente_cti.sources.attck import AlmacenATTCK
 from mcp_agente_cti.sources.http import LimitadorRitmo
 
 
@@ -15,6 +16,10 @@ class Dependencias:
     config: Config
     cache: CacheDisco
     limitador_nvd: LimitadorRitmo = field(default_factory=lambda: LimitadorRitmo(0))
+    attck: AlmacenATTCK = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.attck = AlmacenATTCK(self.cache)
 
     @classmethod
     def desde_config(cls, config: Config) -> Dependencias:
