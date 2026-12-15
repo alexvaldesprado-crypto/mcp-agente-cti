@@ -230,7 +230,7 @@ Recibe el análisis ya redactado por Claude y genera el PDF.
 **Respuesta:**
 ```json
 {
-  "ruta": "/home/alex/Documentos/Vibe/mcp-agente-cti/informes/2026-12-14_CVE-2026-12345.pdf",
+  "ruta": "/ruta/absoluta/mcp-agente-cti/informes/2026-12-14_CVE-2026-12345.pdf",
   "nombre_archivo": "2026-12-14_CVE-2026-12345.pdf",
   "paginas": 4,
   "abierto": false
