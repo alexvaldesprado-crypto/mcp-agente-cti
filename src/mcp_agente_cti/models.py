@@ -93,3 +93,98 @@ class ResultadoCVE(_Modelo):
     avisos: list[str] = []
     fuentes: list[FuenteConsultada] = []
     contenido_externo: Literal[True] = True
+
+
+# --- MITRE ATT&CK ------------------------------------------------------------------------
+
+
+class TecnicaResumen(_Modelo):
+    id: str
+    nombre: TextoExterno
+    tacticas: list[str] = []
+
+
+class SoftwareResumen(_Modelo):
+    id: str
+    nombre: TextoExterno
+    tipo: str | None = None
+
+
+class ReferenciaExterna(_Modelo):
+    fuente: TextoExterno | None = None
+    url: TextoExterno | None = None
+
+
+class CandidatoActor(_Modelo):
+    id: str
+    nombre: TextoExterno
+    alias: list[TextoExterno] = []
+
+
+class ResultadoActor(_Modelo):
+    """Respuesta de `buscar_actor`. Con `encontrado: false`, revisar `candidatos` y `nota`."""
+
+    consulta: str
+    encontrado: bool
+    coincidencia: Literal["id", "exacta", "parcial"] | None = None
+    id: str | None = None
+    nombre: TextoExterno | None = None
+    alias: list[TextoExterno] = []
+    descripcion: TextoExterno | None = None
+    url: str | None = None
+    modificado: str | None = None
+    tecnicas: list[TecnicaResumen] = []
+    total_tecnicas: int = 0
+    software: list[SoftwareResumen] = []
+    total_software: int = 0
+    referencias: list[ReferenciaExterna] = []
+    total_referencias: int = 0
+    candidatos: list[CandidatoActor] = []
+    total_candidatos: int = 0
+    nota: str | None = None
+    version_attack: str | None = None
+    fuentes: list[FuenteConsultada] = []
+    contenido_externo: Literal[True] = True
+
+
+class MitigacionResumen(_Modelo):
+    id: str
+    nombre: TextoExterno
+    url: str | None = None
+
+
+class Analitica(_Modelo):
+    id: str | None = None
+    plataformas: list[str] = []
+    descripcion: TextoExterno | None = None
+    fuentes_log: list[TextoExterno] = []
+
+
+class EstrategiaDeteccion(_Modelo):
+    id: str
+    nombre: TextoExterno
+    url: str | None = None
+    analiticas: list[Analitica] = []
+
+
+class ResultadoTecnica(_Modelo):
+    """Respuesta de `buscar_tecnica`."""
+
+    tecnica_id: str
+    encontrado: bool
+    id: str | None = None
+    nombre: TextoExterno | None = None
+    es_subtecnica: bool = False
+    tecnica_padre: TecnicaResumen | None = None
+    subtecnicas: list[TecnicaResumen] = []
+    tacticas: list[str] = []
+    plataformas: list[str] = []
+    descripcion: TextoExterno | None = None
+    url: str | None = None
+    modificado: str | None = None
+    mitigaciones: list[MitigacionResumen] = []
+    deteccion: list[EstrategiaDeteccion] = []
+    nota: str | None = None
+    version_attack: str | None = None
+    fuentes: list[FuenteConsultada] = []
+    contenido_externo: Literal[True] = True

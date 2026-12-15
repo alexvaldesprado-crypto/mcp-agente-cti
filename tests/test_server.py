@@ -42,7 +42,11 @@ async def test_handshake_stdio(tmp_path: Path) -> None:
                 herramientas = await sesion.list_tools()
     assert inicio.server_info.name == NOMBRE_SERVIDOR
     assert inicio.server_info.version == __version__
-    assert [t.name for t in herramientas.tools] == ["buscar_cve"]
+    assert sorted(t.name for t in herramientas.tools) == [
+        "buscar_actor",
+        "buscar_cve",
+        "buscar_tecnica",
+    ]
 
 
 def test_stdout_vacio_sin_cliente(tmp_path: Path) -> None:

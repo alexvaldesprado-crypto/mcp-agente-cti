@@ -185,8 +185,7 @@ async def test_tool_registrada_y_llamable(tmp_path: Path, mock_fuentes: Any) -> 
         raiz=tmp_path,
     )
     servidor = crear_servidor(config)
-    (tool,) = await servidor.list_tools()
-    assert tool.name == "buscar_cve"
+    tool = next(t for t in await servidor.list_tools() if t.name == "buscar_cve")
     assert tool.annotations is not None and tool.annotations.read_only_hint is True
     assert "contenido_externo" in (tool.description or "")
     resultado = await servidor.call_tool("buscar_cve", {"cve_id": "CVE-2024-3400"})
