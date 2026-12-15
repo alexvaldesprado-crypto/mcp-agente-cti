@@ -38,6 +38,11 @@ ATTCK_URL = (
     "enterprise-attack/enterprise-attack.json"
 )
 VT_URL = "https://www.virustotal.com/api/v3"
+# Fuentes opcionales (fase 4)
+THREATFOX_URL = "https://threatfox-api.abuse.ch/api/v1/"
+URLHAUS_URL = "https://urlhaus-api.abuse.ch/v1"
+MALWAREBAZAAR_URL = "https://mb-api.abuse.ch/api/v1/"
+ABUSEIPDB_URL = "https://api.abuseipdb.com/api/v2/check"
 
 NIVELES_LOG = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 _CLAVES = ("NVD_API_KEY", "VT_API_KEY", "ABUSECH_AUTH_KEY", "ABUSEIPDB_API_KEY")
