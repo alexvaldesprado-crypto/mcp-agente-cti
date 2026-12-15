@@ -1,6 +1,6 @@
 # Especificación: Servidor MCP del Agente CTI
 
-**Versión:** 0.3 (borrador)
+**Versión:** 0.4 (borrador)
 **Autor:** Alex
 **Fecha:** diciembre 2026
 **Estado:** diseño, listo para implementar por fases
@@ -76,7 +76,7 @@ El razonamiento lo hace Claude en el **host** (Claude Desktop o Claude Code), co
 |---|---|---|
 | Lenguaje | Python 3.11+ | |
 | Gestor de entorno | `uv` | Simplifica la instalación y el registro en el host |
-| SDK MCP | `mcp` (SDK oficial, `FastMCP`) | Transporte stdio |
+| SDK MCP | `mcp` 2.x (SDK oficial, `MCPServer`; en 1.x se llamaba `FastMCP`) | Transporte stdio |
 | HTTP | `httpx` | Timeouts explícitos |
 | Modelos de datos | `pydantic` v2 | Validación de entradas y del informe |
 | PDF | Reutilizar el generador actual del proyecto; si no sirve, `reportlab` | Sin dependencias de sistema |
@@ -100,7 +100,7 @@ mcp-agente-cti/
 ├── .gitleaksignore
 ├── src/mcp_agente_cti/
 │   ├── __init__.py
-│   ├── server.py            # instancia FastMCP y registro de tools/prompts/resources
+│   ├── server.py            # instancia MCPServer y registro de tools/prompts/resources
 │   ├── config.py            # carga de .env y constantes
 │   ├── validators.py        # validación de CVE, IP, dominio, hash, URL
 │   ├── models.py            # modelos pydantic (respuestas e InformeDiamante)
@@ -388,7 +388,7 @@ claude mcp add agente-cti -- uv run --directory /ruta/absoluta/mcp-agente-cti mc
 
 | Fase | Entregable | Criterio de aceptación |
 |---|---|---|
-| **1. Esqueleto** | `pyproject.toml`, `server.py` con FastMCP, `config.py`, `validators.py` y logging a stderr | El servidor arranca, se registra en Claude Code y `/mcp` lo muestra conectado; tests de validadores pasan |
+| **1. Esqueleto** | `pyproject.toml`, `server.py` con MCPServer, `config.py`, `validators.py` y logging a stderr | El servidor arranca, se registra en Claude Code y `/mcp` lo muestra conectado; tests de validadores pasan |
 | **2. CVEs** | `sources/nvd.py`, `kev.py`, `epss.py`, `cache.py` y tool `buscar_cve` | Consulta un CVE real desde Claude; tests con `respx` sin red; la segunda consulta usa caché |
 | **3. ATT&CK** | `sources/attck.py`, tools `buscar_actor` y `buscar_tecnica` | Encuentra APT28 por alias (p. ej. "Fancy Bear"); bundle cacheado 7 días |
 | **4. IOCs** | `sources/virustotal.py`, tool `consultar_ioc` y fuentes opcionales | Detecta el tipo correctamente; sin `VT_API_KEY` responde `disponible: false`; nunca contacta el IOC |
@@ -410,6 +410,7 @@ claude mcp add agente-cti -- uv run --directory /ruta/absoluta/mcp-agente-cti mc
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 0.4 | 2026-12-14 | SDK `mcp` 2.x: `FastMCP` pasó a llamarse `MCPServer` |
 | 0.3 | 2026-12-14 | Fuente ATT&CK: `mitre-attack/attack-stix-data` (STIX 2.1) en vez de `mitre/cti` |
 | 0.2 | 2026-12-14 | `generar_informe_pdf`: ruta absoluta en la respuesta, parámetro `abrir`, carpeta configurable, sin sobrescritura; nuevos controles de seguridad; criterios de la fase 5 actualizados |
 | 0.1 | 2026-12-14 | Versión inicial |
