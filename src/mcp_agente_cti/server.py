@@ -1,6 +1,6 @@
 """Punto de entrada del servidor MCP (transporte stdio).
 
-Fase 1: solo el esqueleto. Las tools, prompts y resources se registran en las fases siguientes.
+Tools registradas: `buscar_cve` (fase 2). Las demás llegan en las fases siguientes.
 Regla crítica: nada en este proceso escribe en stdout salvo el propio transporte MCP.
 """
 
@@ -17,6 +17,8 @@ from mcp_agente_cti.config import (
     configurar_logging,
     preparar_directorio_informes,
 )
+from mcp_agente_cti.dependencias import Dependencias
+from mcp_agente_cti.tools import cve
 
 NOMBRE_SERVIDOR = "agente-cti"
 INSTRUCCIONES = (
@@ -30,13 +32,15 @@ log = logging.getLogger(__name__)
 
 
 def crear_servidor(config: Config) -> MCPServer:
-    """Crea la instancia MCP y registra tools, prompts y resources (ninguno en la fase 1)."""
+    """Crea la instancia MCP y registra tools, prompts y resources."""
     servidor = MCPServer(
         name=NOMBRE_SERVIDOR,
         instructions=INSTRUCCIONES,
         version=__version__,
         log_level=config.log_level,  # type: ignore[arg-type]  # validado en cargar_config
     )
+    deps = Dependencias.desde_config(config)
+    cve.registrar(servidor, deps)
     return servidor
 
 

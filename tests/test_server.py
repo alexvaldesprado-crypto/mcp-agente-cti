@@ -42,7 +42,7 @@ async def test_handshake_stdio(tmp_path: Path) -> None:
                 herramientas = await sesion.list_tools()
     assert inicio.server_info.name == NOMBRE_SERVIDOR
     assert inicio.server_info.version == __version__
-    assert herramientas.tools == []
+    assert [t.name for t in herramientas.tools] == ["buscar_cve"]
 
 
 def test_stdout_vacio_sin_cliente(tmp_path: Path) -> None:

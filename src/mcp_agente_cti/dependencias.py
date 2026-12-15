@@ -1,0 +1,25 @@
+"""Objetos compartidos por las tools durante la vida del servidor (caché, limitadores)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from mcp_agente_cti.cache import CacheDisco
+from mcp_agente_cti.config import Config
+from mcp_agente_cti.sources import nvd
+from mcp_agente_cti.sources.http import LimitadorRitmo
+
+
+@dataclass
+class Dependencias:
+    config: Config
+    cache: CacheDisco
+    limitador_nvd: LimitadorRitmo = field(default_factory=lambda: LimitadorRitmo(0))
+
+    @classmethod
+    def desde_config(cls, config: Config) -> Dependencias:
+        return cls(
+            config=config,
+            cache=CacheDisco(config.cache_dir),
+            limitador_nvd=LimitadorRitmo(nvd.intervalo_s(bool(config.nvd_api_key))),
+        )
