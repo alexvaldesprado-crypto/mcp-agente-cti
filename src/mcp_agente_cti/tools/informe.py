@@ -162,9 +162,12 @@ def registrar(servidor: MCPServer, deps: Dependencias) -> None:
         """Genera un informe PDF a partir del análisis con el Modelo Diamante ya redactado.
 
         Úsala solo cuando el usuario apruebe generar el PDF, después de mostrarle el análisis.
-        Completa cada vértice solo con evidencia obtenida de las tools; si no hay evidencia,
-        dilo y usa confianza baja. El esquema completo está en el resource
-        `cti://esquema/informe` y la guía en `cti://guia/modelo-diamante`.
+        Completa cada vértice solo con evidencia consultada; si no hay evidencia, dilo y usa
+        confianza baja. Declara `modelo_analisis` y el `origen` de cada referencia (no presentes
+        evidencia web como `mcp`). Las secciones `cronologia`, `vulnerabilidades`, `impacto`,
+        `tecnicas_detalle` y `deteccion` son opcionales: complétalas si hay evidencia, sin
+        rellenar. El esquema completo está en el resource `cti://esquema/informe` y la guía en
+        `cti://guia/modelo-diamante`.
 
         Usa `abrir: true` solo si el usuario pide explícitamente abrir el PDF.
 

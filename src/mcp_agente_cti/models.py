@@ -283,11 +283,31 @@ TextoCorto = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=300, pattern=_SIN_CONTROL),
 ]
+#: Celdas de tabla: acotado para que una fila nunca supere el alto de una página del PDF.
+TextoMedio = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=600, pattern=_SIN_CONTROL),
+]
 TextoLargo = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=4000, pattern=_SIN_CONTROL),
 ]
 Confianza = Literal["alta", "media", "baja"]
+Origen = Literal["mcp", "web_leida", "web_resumen", "usuario"]
+
+#: Prefijos de las URLs que las tools emiten en `fuentes`. Una referencia con `origen: "mcp"`
+#: debe empezar por uno de ellos (spec §7.1). Detecta errores, no prueba que la tool se usara.
+URLS_FUENTES_MCP = (
+    "https://nvd.nist.gov/vuln/detail/",
+    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "https://api.first.org/data/v1/epss",
+    "https://attack.mitre.org/",
+    "https://www.virustotal.com/gui",
+    "https://threatfox.abuse.ch/",
+    "https://urlhaus.abuse.ch/",
+    "https://bazaar.abuse.ch/",
+    "https://www.abuseipdb.com/check/",
+)
 
 
 class _Informe(BaseModel):
@@ -297,6 +317,11 @@ class _Informe(BaseModel):
 class Fuente(_Informe):
     titulo: TextoCorto
     url: HttpUrl
+    origen: Origen | None = Field(
+        default=None,
+        description="Cómo se obtuvo: mcp (URL del campo `fuentes` de una tool), web_leida (página "
+        "leída), web_resumen (solo el resumen de un buscador) o usuario.",
+    )
 
     @field_validator("url")
     @classmethod
@@ -305,11 +330,20 @@ class Fuente(_Informe):
             raise ValueError("la URL debe ser http o https")
         return valor
 
+    @model_validator(mode="after")
+    def _origen_mcp_plausible(self) -> Fuente:
+        if self.origen == "mcp" and not str(self.url).startswith(URLS_FUENTES_MCP):
+            raise ValueError(
+                "origen 'mcp' exige una URL del campo `fuentes` de las tools; "
+                "si la página se consultó en la web, usa 'web_leida' o 'web_resumen'"
+            )
+        return self
+
 
 class VerticeDiamante(_Informe):
     descripcion: TextoLargo
     evidencia: list[TextoLargo] = Field(
-        max_length=20, description="Hechos concretos que respaldan el vértice (de las tools)."
+        max_length=20, description="Hechos concretos y su fuente que respaldan el vértice."
     )
     confianza: Confianza
 
@@ -354,8 +388,55 @@ class IOC(_Informe):
 TecnicaId = Annotated[str, StringConstraints(pattern=r"^T\d{4}(\.\d{3})?$")]
 
 
+class Hito(_Informe):
+    """Entrada de la cronología. La fecha es texto: admite "diciembre de 2025"."""
+
+    fecha: TextoCorto
+    hecho: TextoMedio
+    fuente: TextoCorto | None = None
+
+
+class VulnerabilidadRelacionada(_Informe):
+    cve_id: Annotated[str, StringConstraints(pattern=r"^CVE-\d{4}-\d{4,}$", max_length=30)]
+    componente: TextoCorto | None = None
+    cvss: float | None = Field(default=None, ge=0, le=10)
+    epss: float | None = Field(default=None, ge=0, le=1, description="Puntaje de 0 a 1.")
+    kev: bool | None = Field(default=None, description="En CISA KEV; null si no se consultó.")
+    parche: TextoCorto | None = None
+
+
+class ImpactoAmbito(_Informe):
+    ambito: TextoCorto = Field(description='Por ejemplo "Global", "Latinoamérica" o "Chile".')
+    hecho: TextoMedio
+    vinculo: Literal["confirmado", "probable", "sin_vinculo_conocido", "no_verificable"] = Field(
+        description="Vínculo del hecho con la amenaza investigada."
+    )
+    confianza: Confianza
+
+
+class TecnicaDetalle(_Informe):
+    id: TecnicaId
+    nombre: TextoCorto
+    tactica: TextoCorto | None = None
+    uso: TextoMedio = Field(description="Uso observado en este caso, no la definición general.")
+    asignacion: Literal["fuente", "analista"] | None = Field(
+        default=None, description="fuente: la cita una fuente; analista: inferida del análisis."
+    )
+
+
+class Deteccion(_Informe):
+    que_buscar: TextoMedio
+    donde: TextoCorto | None = Field(default=None, description="Log o telemetría.")
+    indica: TextoMedio | None = Field(default=None, description="Qué significaría encontrarlo.")
+
+
+class Recomendacion(_Informe):
+    plazo: Literal["inmediato", "corto", "medio"]
+    accion: TextoLargo
+
+
 class InformeDiamante(_Informe):
-    """Análisis redactado por Claude a partir de los datos de las tools."""
+    """Análisis redactado por Claude. Las secciones opcionales sin evidencia se omiten."""
 
     titulo: TextoCorto
     tipo_objetivo: Literal["cve", "ioc", "actor", "campana"]
@@ -365,11 +446,22 @@ class InformeDiamante(_Informe):
     diamante: Diamante
     tecnicas_attck: list[TecnicaId] = Field(max_length=150, description="IDs T#### o T####.###")
     iocs: list[IOC] = Field(max_length=200)
-    recomendaciones: list[TextoLargo] = Field(max_length=30)
+    recomendaciones: list[Recomendacion | TextoLargo] = Field(
+        max_length=30, description="Preferir objetos con plazo y acción, en orden de prioridad."
+    )
     nivel_confianza_global: Confianza
     limitaciones: list[TextoLargo] = Field(max_length=20)
     referencias: list[Fuente] = Field(max_length=100)
     fecha: date
+    modelo_analisis: TextoCorto | None = Field(
+        default=None,
+        description="Modelo que hizo el análisis (nombre e ID). Omitir si no se conoce.",
+    )
+    cronologia: list[Hito] = Field(default=[], max_length=30)
+    vulnerabilidades: list[VulnerabilidadRelacionada] = Field(default=[], max_length=30)
+    impacto: list[ImpactoAmbito] = Field(default=[], max_length=30)
+    tecnicas_detalle: list[TecnicaDetalle] = Field(default=[], max_length=50)
+    deteccion: list[Deteccion] = Field(default=[], max_length=30)
 
     @field_validator("resumen_ejecutivo")
     @classmethod

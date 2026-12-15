@@ -18,12 +18,35 @@
     {"tipo": "ip", "valor": "8.8.8.8", "contexto": "IP de ejemplo, benigna"},
     {"tipo": "hash", "valor": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "contexto": "Archivo de prueba EICAR"}
   ],
-  "recomendaciones": ["Actualizar PAN-OS a 10.2.9-h1, 11.0.4-h1 o 11.1.2-h3 o superior.", "Buscar en los registros conexiones hacia malicioso.example y 8.8.8.8."],
+  "recomendaciones": [
+    {"plazo": "inmediato", "accion": "Actualizar PAN-OS a 10.2.9-h1, 11.0.4-h1 o 11.1.2-h3 o superior."},
+    {"plazo": "corto", "accion": "Buscar en los registros conexiones hacia malicioso.example y 8.8.8.8."},
+    {"plazo": "medio", "accion": "Restringir la exposición a Internet de las interfaces de administración."}
+  ],
   "nivel_confianza_global": "media",
   "limitaciones": ["La atribución del adversario se basa en una sola fuente."],
   "referencias": [
-    {"titulo": "NVD: CVE-2024-3400", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400"},
-    {"titulo": "Aviso del fabricante", "url": "https://security.paloaltonetworks.com/CVE-2024-3400"}
+    {"titulo": "NVD: CVE-2024-3400", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400", "origen": "mcp"},
+    {"titulo": "Aviso del fabricante", "url": "https://security.paloaltonetworks.com/CVE-2024-3400", "origen": "web_leida"}
   ],
-  "fecha": "2026-12-15"
+  "fecha": "2026-12-15",
+  "modelo_analisis": "Modelo de ejemplo (inventado)",
+  "cronologia": [
+    {"fecha": "12 abr 2024", "hecho": "Publicación del CVE e inclusión en CISA KEV.", "fuente": "NVD y CISA KEV"},
+    {"fecha": "20 abr 2024", "hecho": "Segunda etapa observada en malicioso.example (inventado).", "fuente": null}
+  ],
+  "vulnerabilidades": [
+    {"cve_id": "CVE-2024-3400", "componente": "GlobalProtect de PAN-OS", "cvss": 10.0, "epss": 0.94, "kev": true, "parche": "Versiones corregidas del fabricante"}
+  ],
+  "impacto": [
+    {"ambito": "Global", "hecho": "Explotación activa documentada en CISA KEV.", "vinculo": "confirmado", "confianza": "alta"},
+    {"ambito": "Chile", "hecho": "Sin incidentes públicos vinculados (inventado para el ejemplo).", "vinculo": "no_verificable", "confianza": "baja"}
+  ],
+  "tecnicas_detalle": [
+    {"id": "T1190", "nombre": "Exploit Public-Facing Application", "tactica": "Initial Access", "uso": "Petición manipulada contra GlobalProtect expuesto.", "asignacion": "analista"},
+    {"id": "T1059.004", "nombre": "Unix Shell", "tactica": "Execution", "uso": "Ejecución de comandos como root en el firewall.", "asignacion": "analista"}
+  ],
+  "deteccion": [
+    {"que_buscar": "Conexiones salientes del firewall hacia malicioso.example.", "donde": "DNS y NetFlow", "indica": "Posible descarga de la segunda etapa."}
+  ]
 }

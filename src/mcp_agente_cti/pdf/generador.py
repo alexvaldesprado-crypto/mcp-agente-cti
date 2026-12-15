@@ -13,9 +13,11 @@ from __future__ import annotations
 
 import io
 import unicodedata
+from collections.abc import Callable
 from datetime import date
 from functools import cache
 from pathlib import Path
+from textwrap import shorten
 from urllib.parse import urlsplit
 from xml.sax.saxutils import escape
 
@@ -30,6 +32,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import (
+    CondPageBreak,
     KeepTogether,
     ListFlowable,
     ListItem,
@@ -41,7 +44,7 @@ from reportlab.platypus import (
 
 from mcp_agente_cti import __version__
 from mcp_agente_cti.defang import defang_ioc, defang_texto
-from mcp_agente_cti.models import InformeDiamante, VerticeDiamante
+from mcp_agente_cti.models import InformeDiamante, Recomendacion, VerticeDiamante
 from mcp_agente_cti.validators import refang
 
 AVISO_PIE = "Generado con asistencia de IA. Validar los hallazgos antes de actuar."
@@ -64,6 +67,14 @@ _SUSTITUTOS = {"→": "->", "←": "<-", "↔": "<->", "⇒": "=>", "≥": ">=",
                "✓": "v", "✗": "x", " ": " "}  # fmt: skip
 VERTICES = (("adversario", "Adversario"), ("capacidad", "Capacidad"),
             ("infraestructura", "Infraestructura"), ("victima", "Víctima"))  # fmt: skip
+ORIGENES = (("mcp", "Tools de este servidor (MCP)"), ("web_leida", "Página web leída"),
+            ("web_resumen", "Solo resumen de buscador"), ("usuario", "Aportada por el usuario"),
+            (None, "Origen no declarado"))  # fmt: skip
+VINCULOS = {"confirmado": "Confirmado", "probable": "Probable",
+            "sin_vinculo_conocido": "Sin vínculo conocido",
+            "no_verificable": "No verificable"}  # fmt: skip
+PLAZOS = (("inmediato", "Inmediato"), ("corto", "Corto plazo"), ("medio", "Medio plazo"))
+ASIGNACIONES = {"fuente": "citada por una fuente", "analista": "asignada por el analista"}
 FUENTE = "Vera"
 FUENTE_NEGRITA = "Vera-Bold"
 
@@ -154,6 +165,9 @@ def _estilos() -> dict[str, ParagraphStyle]:
                                         fontSize=8.5, leading=11),
         "pequeno": ParagraphStyle("pequeno", parent=base, fontSize=8, leading=10.5,
                                   textColor=COLOR_SUAVE),
+        "referencia": ParagraphStyle("referencia", parent=base, fontSize=8.5, leading=9.8),
+        "nota": ParagraphStyle("nota", parent=base, fontSize=8, leading=10.5, spaceBefore=4,
+                               textColor=COLOR_SUAVE),
         "centro": ParagraphStyle("centro", parent=base, alignment=TA_CENTER, fontSize=8,
                                  textColor=COLOR_SUAVE),
     }  # fmt: skip
@@ -162,13 +176,18 @@ def _estilos() -> dict[str, ParagraphStyle]:
 # --- Diagrama del Modelo Diamante --------------------------------------------------------
 
 
+def _fase_corta(fase: str, maximo: int = 44) -> str:
+    """Fase para el centro del rombo, cortada por palabra; completa va en meta-características."""
+    return _apto_para_fuente(shorten(fase, width=maximo, placeholder="..."))
+
+
 def diagrama_diamante(informe: InformeDiamante, ancho: float = 160 * mm) -> Drawing:
     """Rombo con los cuatro vértices coloreados según su nivel de confianza."""
     _registrar_fuentes()
     alto = 84 * mm
     d = Drawing(ancho, alto)
     cx, cy = ancho / 2, alto / 2 + 1 * mm
-    dx, dy = 52 * mm, 27 * mm
+    dx, dy = 47 * mm, 27 * mm
     puntos = {
         "adversario": (cx, cy + dy),
         "capacidad": (cx - dx, cy),
@@ -201,7 +220,7 @@ def diagrama_diamante(informe: InformeDiamante, ancho: float = 160 * mm) -> Draw
                      fontSize=8, fillColor=color, textAnchor=anclaje))  # fmt: skip
     meta = informe.diamante.meta
     if meta.fase_kill_chain:
-        d.add(String(cx, cy - 1.2 * mm, _apto_para_fuente(meta.fase_kill_chain)[:40],
+        d.add(String(cx, cy - 1.2 * mm, _fase_corta(meta.fase_kill_chain),
                      fontName=FUENTE, fontSize=7.5, fillColor=COLOR_SUAVE,
                      textAnchor="middle"))  # fmt: skip
     return d
@@ -230,11 +249,13 @@ def _tabla(filas: list[list[object]], anchos: list[float], encabezado: bool = Tr
     return tabla
 
 
-def _lista(items: list[str], estilo: ParagraphStyle, numerada: bool = False) -> ListFlowable:
+def _lista(
+    items: list[str], estilo: ParagraphStyle, numerada: bool = False, inicio: int = 1
+) -> ListFlowable:
     return ListFlowable(
         [ListItem(Paragraph(t, estilo), leftIndent=12) for t in items],
         bulletType="1" if numerada else "bullet",
-        start="1" if numerada else "•",
+        start=inicio if numerada else "•",
         bulletFontName=FUENTE,
         bulletFontSize=8 if not numerada else 9,
         leftIndent=14,
@@ -252,12 +273,87 @@ def _url_referencia(url: str, informe: InformeDiamante) -> str:
     return escape(_apto_para_fuente(texto))
 
 
+def _titulo(texto: str, e: dict[str, ParagraphStyle]) -> list[object]:
+    """Título de sección que no queda solo al final de una página. `texto` es marcado fijo."""
+    return [CondPageBreak(35 * mm), Paragraph(texto, e["h1"])]
+
+
+def _decimal(valor: float, decimales: int) -> str:
+    return f"{valor:.{decimales}f}".replace(".", ",")
+
+
+def _epss(valor: float) -> str:
+    """Porcentaje sin redondear a 100 % un puntaje que no llega a 1."""
+    porcentaje = valor * 100
+    texto = _decimal(porcentaje, 1)
+    return f"{_decimal(porcentaje, 2) if texto == '100,0' and valor < 1 else texto} %"
+
+
+def _recomendaciones(
+    informe: InformeDiamante, t: Callable[[str], str], e: dict[str, ParagraphStyle]
+) -> list[object]:
+    """Agrupa por plazo, con numeración continua; las de texto simple van al final."""
+    con_plazo = [r for r in informe.recomendaciones if isinstance(r, Recomendacion)]
+    grupos = [(nombre, [r.accion for r in con_plazo if r.plazo == p]) for p, nombre in PLAZOS]
+    simples = [r for r in informe.recomendaciones if isinstance(r, str)]
+    grupos.append(("Otras" if con_plazo else "", simples))
+    h: list[object] = []
+    numero = 1
+    for nombre, textos in grupos:
+        if not textos:
+            continue
+        if nombre:
+            h += [CondPageBreak(20 * mm), Paragraph(nombre, e["h2"])]
+        h.append(_lista([t(x) for x in textos], e["base"], numerada=True, inicio=numero))
+        numero += len(textos)
+    return h
+
+
+def _trazabilidad(
+    informe: InformeDiamante, t: Callable[[str], str], e: dict[str, ParagraphStyle], ancho: float
+) -> list[object]:
+    """Quién hizo el análisis y de dónde salió la evidencia (spec §7.1)."""
+    modelo = (
+        f"{t(informe.modelo_analisis)} (declarado por el host, no verificado)"
+        if informe.modelo_analisis
+        else "No declarado"
+    )
+    filas = [("Modelo del análisis", modelo), ("Servidor", f"mcp-agente-cti {__version__}")]
+    for origen, nombre in ORIGENES:
+        total = sum(r.origen == origen for r in informe.referencias)
+        if total:
+            filas.append((nombre, f"{total} {'referencia' if total == 1 else 'referencias'}"))
+    return [
+        *_titulo("Trazabilidad", e),
+        _tabla(
+            [[Paragraph(a, e["celda_negrita"]), Paragraph(b, e["celda"])] for a, b in filas],
+            [52 * mm, ancho - 52 * mm],
+            encabezado=False,
+        ),
+        Paragraph(
+            "El servidor consulta fuentes y genera el PDF; no interpreta los datos. El análisis, "
+            "los niveles de confianza y el origen de cada referencia los declara el modelo.",
+            e["nota"],
+        ),
+    ]
+
+
 def _historia(informe: InformeDiamante) -> list[object]:
     e = _estilos()
     dom = dominios_del_informe(informe)
 
     def t(texto: str) -> str:
         return marcado_seguro(texto, dom)
+
+    def tabla(encabezados: tuple[str, ...], filas: list[list[str]], mm_: list[float]) -> Table:
+        """Tabla con marcado ya seguro; la última columna ocupa el ancho restante."""
+        celdas: list[list[object]] = [[Paragraph(x, e["celda_negrita"]) for x in encabezados]]
+        celdas += [[Paragraph(x, e["celda"]) for x in fila] for fila in filas]
+        anchos = [x * mm for x in mm_]
+        return _tabla(celdas, [*anchos, ancho - sum(anchos)])
+
+    def confianza(nivel: str) -> str:
+        return f"<font color='{_hex(COLOR_CONFIANZA[nivel])}'><b>{nivel}</b></font>"
 
     ancho = A4[0] - 40 * mm
     h: list[object] = [
@@ -277,7 +373,34 @@ def _historia(informe: InformeDiamante) -> list[object]:
         Paragraph(t(informe.resumen_ejecutivo), e["base"]),
     ]
 
-    h += [Paragraph("Modelo Diamante", e["h1"]), diagrama_diamante(informe, ancho)]
+    if informe.cronologia:
+        h += _titulo("Cronología", e)
+        h.append(tabla(("Fecha", "Hecho", "Fuente"),
+                       [[t(x.fecha), t(x.hecho), t(x.fuente) if x.fuente else "-"]
+                        for x in informe.cronologia], [32, 98]))  # fmt: skip
+
+    if informe.vulnerabilidades:
+        h += _titulo("Vulnerabilidades relacionadas", e)
+        kev = {True: "Sí", False: "No", None: "-"}
+        h.append(tabla(("CVE", "CVSS", "EPSS", "KEV", "Componente", "Parche"),
+                       [[x.cve_id,
+                         "-" if x.cvss is None else _decimal(x.cvss, 1),
+                         "-" if x.epss is None else _epss(x.epss),
+                         kev[x.kev],
+                         t(x.componente) if x.componente else "-",
+                         t(x.parche) if x.parche else "-"]
+                        for x in informe.vulnerabilidades], [35, 14, 19, 12, 45]))  # fmt: skip
+        h.append(Paragraph("KEV: catálogo de CISA de vulnerabilidades con explotación conocida. "
+                           "EPSS: probabilidad de explotación en 30 días.", e["nota"]))  # fmt: skip
+
+    if informe.impacto:
+        h += _titulo("Impacto por ámbito", e)
+        h.append(tabla(("Ámbito", "Vínculo", "Confianza", "Hecho"),
+                       [[t(x.ambito), VINCULOS[x.vinculo], confianza(x.confianza), t(x.hecho)]
+                        for x in informe.impacto], [30, 28, 22]))  # fmt: skip
+
+    diagrama = diagrama_diamante(informe, ancho)
+    h.append(KeepTogether([Paragraph("Modelo Diamante", e["h1"]), diagrama]))
     for clave, nombre in VERTICES:
         v: VerticeDiamante = getattr(informe.diamante, clave)
         bloque: list[object] = [
@@ -315,20 +438,30 @@ def _historia(informe: InformeDiamante) -> list[object]:
         ])
     )  # fmt: skip
 
-    h.append(Paragraph("Técnicas MITRE ATT&amp;CK", e["h1"]))
-    if informe.tecnicas_attck:
-        ids = sorted(set(informe.tecnicas_attck))
+    h += _titulo("Técnicas MITRE ATT&amp;CK", e)
+    ids = sorted(set(informe.tecnicas_attck) - {x.id for x in informe.tecnicas_detalle})
+    if informe.tecnicas_detalle:
+        h.append(tabla(("ID", "Técnica", "Uso observado"),
+                       [[x.id,
+                         t(x.nombre) + (f"<br/><font color='#59636E'>{t(x.tactica)}</font>"
+                                        if x.tactica else ""),
+                         t(x.uso) + (f" <font color='#59636E'>({ASIGNACIONES[x.asignacion]})</font>"
+                                     if x.asignacion else "")]
+                        for x in informe.tecnicas_detalle], [24, 53]))  # fmt: skip
+        if ids:
+            h += [CondPageBreak(20 * mm), Paragraph("Otras técnicas", e["h2"])]
+    if ids:
         columnas = 5
         filas = [ids[k : k + columnas] for k in range(0, len(ids), columnas)]
         filas[-1] += [""] * (columnas - len(filas[-1]))
-        tabla = Table([[Paragraph(x, e["celda"]) for x in f] for f in filas],
-                      colWidths=[ancho / columnas] * columnas)  # fmt: skip
-        tabla.setStyle(TableStyle([("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
-        h.append(tabla)
-    else:
+        rejilla = Table([[Paragraph(x, e["celda"]) for x in f] for f in filas],
+                        colWidths=[ancho / columnas] * columnas)  # fmt: skip
+        rejilla.setStyle(TableStyle([("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+        h.append(rejilla)
+    elif not informe.tecnicas_detalle:
         h.append(Paragraph("No se identificaron técnicas.", e["pequeno"]))
 
-    h.append(Paragraph("Indicadores de compromiso", e["h1"]))
+    h += _titulo("Indicadores de compromiso", e)
     if informe.iocs:
         filas_ioc: list[list[object]] = [
             [Paragraph(x, e["celda_negrita"]) for x in ("Tipo", "Valor (defanged)", "Contexto")]
@@ -344,26 +477,37 @@ def _historia(informe: InformeDiamante) -> list[object]:
     else:
         h.append(Paragraph("No se identificaron IOCs.", e["pequeno"]))
 
-    h.append(Paragraph("Recomendaciones", e["h1"]))
-    h.append(
-        _lista([t(r) for r in informe.recomendaciones], e["base"], numerada=True)
-        if informe.recomendaciones
-        else Paragraph("Sin recomendaciones.", e["pequeno"])
-    )
+    if informe.deteccion:
+        h += _titulo("Detección y búsqueda", e)
+        h.append(tabla(("Qué buscar", "Dónde", "Qué indica"),
+                       [[t(x.que_buscar), t(x.donde) if x.donde else "-",
+                         t(x.indica) if x.indica else "-"]
+                        for x in informe.deteccion], [70, 42]))  # fmt: skip
 
-    h.append(Paragraph("Limitaciones", e["h1"]))
+    h += _titulo("Recomendaciones", e)
+    if informe.recomendaciones:
+        h += _recomendaciones(informe, t, e)
+    else:
+        h.append(Paragraph("Sin recomendaciones.", e["pequeno"]))
+
+    h += _titulo("Limitaciones", e)
     h.append(
         _lista([t(x) for x in informe.limitaciones], e["base"])
         if informe.limitaciones
         else Paragraph("No se declararon limitaciones.", e["pequeno"])
     )
 
-    h.append(Paragraph("Referencias", e["h1"]))
+    h += _trazabilidad(informe, t, e, ancho)
+
+    h += _titulo("Referencias", e)
     if informe.referencias:
         # Las URLs se muestran como texto (sin enlace) y con defang si apuntan a un IOC.
-        h.append(_lista([f"{t(r.titulo)}<br/><font size='8' color='#59636E'>"
+        nombres = dict(ORIGENES)
+        h.append(_lista([f"{t(r.titulo)} <font size='7.5' color='#59636E'>· {nombres[r.origen]}"
+                         "</font><br/><font size='7.5' color='#59636E'>"
                          f"{_url_referencia(str(r.url), informe)}</font>"
-                         for r in informe.referencias], e["base"], numerada=True))  # fmt: skip
+                         for r in informe.referencias],
+                        e["referencia"], numerada=True))  # fmt: skip
     else:
         h.append(Paragraph("Sin referencias.", e["pequeno"]))
     return h

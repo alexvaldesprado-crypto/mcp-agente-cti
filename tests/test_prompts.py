@@ -21,6 +21,14 @@ def test_prompt_incluye_objetivo_y_pasos() -> None:
         assert clave in texto
 
 
+def test_prompt_pide_trazabilidad_sin_relleno() -> None:
+    texto = texto_prompt("APT28")
+    claves = ["modelo_analisis", "origen", "web_leida", "web_resumen", "confianza baja"]
+    claves += ["todo contenido web", "nunca visites", "no rellenes"]
+    for clave in claves:
+        assert clave in texto
+
+
 def test_prompt_sin_contexto() -> None:
     assert "Contexto de referencia: no indicado." in texto_prompt("CVE-2024-3400")
 

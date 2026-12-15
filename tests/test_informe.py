@@ -2,14 +2,18 @@
 
 import copy
 import re
+import shutil
+import subprocess
 from typing import Any
 
 import pytest
 from pydantic import ValidationError
 
-from mcp_agente_cti.models import InformeDiamante
+from mcp_agente_cti.models import InformeDiamante, Recomendacion
 from mcp_agente_cti.pdf.generador import (
     _apto_para_fuente,
+    _epss,
+    _fase_corta,
     _url_referencia,
     dominios_del_informe,
     fecha_larga,
@@ -22,6 +26,35 @@ from tests.conftest import cargar_fixture
 @pytest.fixture
 def datos() -> dict[str, Any]:
     return copy.deepcopy(cargar_fixture("informe_ejemplo.json"))
+
+
+SECCIONES_0_5 = ("modelo_analisis", "cronologia", "vulnerabilidades", "impacto",
+                 "tecnicas_detalle", "deteccion")  # fmt: skip
+
+
+def _a_formato_0_4(datos: dict[str, Any]) -> dict[str, Any]:
+    """Quita todo lo que agregó la spec 0.5."""
+    for clave in SECCIONES_0_5:
+        del datos[clave]
+    datos["recomendaciones"] = [r["accion"] for r in datos["recomendaciones"]]
+    for referencia in datos["referencias"]:
+        del referencia["origen"]
+    return datos
+
+
+def _texto_paginas(pdf: bytes) -> list[str]:
+    """Texto de cada página, con los espacios normalizados (requiere `pdftotext`)."""
+    ejecutable = shutil.which("pdftotext")
+    if ejecutable is None:
+        pytest.skip("pdftotext no está instalado")
+    r = subprocess.run(  # noqa: S603 - ejecutable resuelto y argumentos fijos
+        [ejecutable, "-layout", "-", "-"], input=pdf, capture_output=True, check=True
+    )
+    return [" ".join(p.split()) for p in r.stdout.decode().split("\f")]
+
+
+def _texto(pdf: bytes) -> str:
+    return " ".join(_texto_paginas(pdf))
 
 
 def _paginas(pdf: bytes) -> int:
@@ -52,6 +85,16 @@ def test_informe_valido(datos: dict[str, Any]) -> None:
         (("resumen_ejecutivo",), "palabra " * 300, "máximo ~150"),
         (("diamante", "victima", "confianza"), "segura", "alta"),
         (("campo_extra",), 1, "Extra inputs"),
+        (("referencias", 0, "origen"), "inventado", "web_resumen"),
+        (("referencias", 1, "origen"), "mcp", "origen 'mcp' exige"),
+        (("modelo_analisis",), "x" * 301, "300"),
+        (("vulnerabilidades", 0, "cvss"), 10.1, "less than or equal to 10"),
+        (("vulnerabilidades", 0, "epss"), 94, "less than or equal to 1"),
+        (("vulnerabilidades", 0, "cve_id"), "CVE-24-1", "pattern"),
+        (("impacto", 0, "vinculo"), "seguro", "no_verificable"),
+        (("tecnicas_detalle", 0, "id"), "T1", "pattern"),
+        (("recomendaciones", 0, "plazo"), "algún día", "inmediato"),
+        (("cronologia",), [{"fecha": "hoy", "hecho": "x"}] * 31, "30"),
         (("iocs",), [{"tipo": "ip", "valor": "8.8.8.8"}] * 201, "200"),
     ],
 )
@@ -72,6 +115,37 @@ def test_ioc_privado_y_defanged_se_aceptan(datos: dict[str, Any]) -> None:
         {"tipo": "url", "valor": "hxxp://malicioso[.]example/x"},
     ]
     assert len(InformeDiamante(**datos).iocs) == 2
+
+
+def test_informe_0_4_sigue_siendo_valido(datos: dict[str, Any]) -> None:
+    informe = InformeDiamante(**_a_formato_0_4(datos))
+    assert informe.modelo_analisis is None and informe.cronologia == []
+    assert all(isinstance(r, str) for r in informe.recomendaciones)
+    assert generar_pdf(informe)[0].startswith(b"%PDF-")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://nvd.nist.gov.malo.example/vuln/detail/CVE-2024-3400",
+        "http://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+        "https://www.cisa.gov/news-events/alerts/x",
+        "https://www.virustotal.com.malo.example/gui",
+    ],
+)
+def test_origen_mcp_rechaza_urls_ajenas(datos: dict[str, Any], url: str) -> None:
+    datos["referencias"] = [{"titulo": "x", "url": url, "origen": "mcp"}]
+    with pytest.raises(ValidationError, match="origen 'mcp' exige"):
+        InformeDiamante(**datos)
+    datos["referencias"][0]["origen"] = "web_leida"
+    assert InformeDiamante(**datos).referencias[0].origen == "web_leida"
+
+
+def test_recomendaciones_admite_ambos_formatos(datos: dict[str, Any]) -> None:
+    datos["recomendaciones"] = ["Texto simple", {"plazo": "corto", "accion": "Con plazo"}]
+    simple, con_plazo = InformeDiamante(**datos).recomendaciones
+    assert simple == "Texto simple"
+    assert isinstance(con_plazo, Recomendacion) and con_plazo.plazo == "corto"
 
 
 # --- Texto seguro ------------------------------------------------------------------------
@@ -156,3 +230,65 @@ def test_pdf_minimo(datos: dict[str, Any]) -> None:
         datos["diamante"][v]["evidencia"] = []
     pdf, paginas = generar_pdf(InformeDiamante(**datos))
     assert pdf.startswith(b"%PDF-") and paginas >= 1
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [(0.94, "94,0 %"), (0.9999, "99,99 %"), (1.0, "100,0 %"), (0.0004, "0,0 %")],
+)
+def test_epss_no_redondea_a_cien(valor: float, esperado: str) -> None:
+    assert _epss(valor) == esperado
+
+
+def test_fase_del_diagrama_no_corta_palabras() -> None:
+    assert _fase_corta("Explotación") == "Explotación"
+    larga = "De la explotación a las acciones sobre objetivos"
+    assert _fase_corta(larga) == "De la explotación a las acciones sobre..."
+
+
+def test_pdf_muestra_secciones_y_trazabilidad(datos: dict[str, Any]) -> None:
+    texto = _texto(generar_pdf(InformeDiamante(**datos))[0])
+    for esperado in (
+        "Cronología",
+        "Vulnerabilidades relacionadas",
+        "Impacto por ámbito",
+        "Detección y búsqueda",
+        "Inmediato",
+        "Trazabilidad",
+        "Modelo de ejemplo (inventado) (declarado por el host, no verificado)",
+        "Página web leída",
+    ):
+        assert esperado in texto
+    assert "Otras técnicas" in texto and "T1505.003" in texto  # sin detalle, pero no se pierde
+    assert "malicioso.example" not in texto  # defang también en las secciones nuevas
+
+
+def test_titulos_no_quedan_solos_al_final_de_pagina(datos: dict[str, Any]) -> None:
+    paginas = _texto_paginas(generar_pdf(InformeDiamante(**datos))[0])
+    for titulo, contenido in (("Modelo Diamante", "Adversario"), ("Otras técnicas", "T1505.003")):
+        (pagina,) = [p for p in paginas if titulo in p]
+        assert contenido in pagina.split(titulo)[1]
+
+
+def test_pdf_sin_secciones_opcionales(datos: dict[str, Any]) -> None:
+    texto = _texto(generar_pdf(InformeDiamante(**_a_formato_0_4(datos)))[0])
+    for ausente in ("Cronología", "Impacto por ámbito", "Detección y búsqueda", "Inmediato"):
+        assert ausente not in texto
+    assert "Trazabilidad" in texto and "No declarado" in texto
+    assert "Origen no declarado" in texto
+
+
+def test_pdf_secciones_nuevas_con_texto_hostil_y_al_limite(datos: dict[str, Any]) -> None:
+    hostil = '<img src="/etc/passwd"/><a href="http://x.example">x</a>'
+    largo = (hostil + "W" * 600)[:600]
+    corto = largo[:300]
+    datos["modelo_analisis"] = corto
+    datos["cronologia"] = [{"fecha": corto, "hecho": largo, "fuente": corto}]
+    datos["vulnerabilidades"][0] |= {"componente": corto, "parche": corto}
+    datos["impacto"][0] |= {"ambito": corto, "hecho": largo}
+    datos["tecnicas_detalle"][0] |= {"nombre": corto, "tactica": corto, "uso": largo}
+    datos["deteccion"] = [{"que_buscar": largo, "donde": corto, "indica": largo}]
+    datos["recomendaciones"] = [{"plazo": "corto", "accion": hostil}]
+    pdf, _ = generar_pdf(InformeDiamante(**datos))
+    assert b"/Subtype /Image" not in pdf
+    assert b"/URI" not in pdf
