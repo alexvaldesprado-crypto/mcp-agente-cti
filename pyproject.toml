@@ -2,6 +2,9 @@
 name = "mcp-agente-cti"
 version = "0.1.0"
 description = "Servidor MCP local de Cyber Threat Intelligence: CVEs, IOCs, MITRE ATT&CK e informes PDF con el Modelo Diamante."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.29.0",
